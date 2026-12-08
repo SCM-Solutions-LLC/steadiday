@@ -636,5 +636,38 @@
     "edits_made": [],
     "notes": "Blog search 2026-11-02..11-29: 5 clicks / 2,946 imp. No query at pos 8-25 with >=20 imp. CTR laggards all either edited <28d ago, edited 3+ times already (best-medication-reminder-apps), or ranking pos 35+ where title edits cannot help. medication-tracker-app-for-caregivers (284 imp) published 2026-11-12, too new to judge.",
     "baseline": null
+  },
+  {
+    "date": "2026-12-08",
+    "file": "blog/2026-05-04-athome-alzheimers-injection-whats-coming.html",
+    "target_queries": [
+      "how is leqembi administered",
+      "leqembi dosage",
+      "leqembi iqlik at-home injection"
+    ],
+    "edits_made": [
+      "title -> \"Leqembi Iqlik At-Home Injection: Dosage and How It's Given\" (58 chars)",
+      "meta/og/twitter description rewritten around dose + at-home start (154 chars); og/twitter titles matched",
+      "H2 'What the FDA Approved' -> 'What the FDA Approved: How Leqembi Iqlik Is Given'",
+      "new FAQ Q&A 'How is Leqembi Iqlik given, and what is the dose?' (HTML + FAQPage JSON-LD), restating dose facts already in body with same attributions",
+      "3 internal links: social-connection, brain-training, medication-routine-tips",
+      "Article JSON-LD dateModified 2026-12-08, description synced; H1 and all health claims unchanged"
+    ],
+    "baseline": {
+      "window": "2026-11-09_to_2026-12-06",
+      "clicks": 0,
+      "impressions": 67,
+      "ctr": 0.0,
+      "position": 11.0
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "file": "index.html (homepage From the Blog cards refresh - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "added 2026-12-07 measles/MMR and 2026-12-04 patient portal cards; dropped 2026-11-16 and 2026-11-12"
+    ],
+    "baseline": null
   }
 ]
