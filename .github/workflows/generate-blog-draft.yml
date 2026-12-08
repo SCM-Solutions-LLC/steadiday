@@ -16,8 +16,8 @@ on:
         required: false
         type: boolean
         default: false
-# Drafts go to a branch and a pull request, never straight to main, so a
-# person reads every post before it is live.
+# Drafts go to a branch and a pull request, never straight to main. Site
+# Checks merges the pull request itself once every check passes.
 #   contents: write       push the draft branch
 #   pull-requests: write  open the pull request
 #   actions: write        start Site Checks on the draft branch (see below)
@@ -110,11 +110,11 @@ jobs:
           echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
 
           {
-            echo "Draft written by the scheduled blog generator. It is not live until this is merged."
+            echo "Draft written by the scheduled blog generator. It merges itself and goes live once Site Checks pass; close this pull request first to stop it."
             echo
             echo "**Preview the draft:** $PREVIEW"
             echo
-            echo "Before merging, check:"
+            echo "If you review it, check:"
             echo "- every number, date and study against the linked source"
             echo "- that no claim says a Premium feature is free"
             echo "- the date in the post, if this sat for a few days"
@@ -144,18 +144,20 @@ jobs:
           server_port: 465
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: "📝 SteadiDay blog draft ready for review: ${{ env.BLOG_TITLE }}"
+          subject: "📝 SteadiDay blog post going live: ${{ env.BLOG_TITLE }}"
           to: mehta.saawan@gmail.com
           from: SteadiDay Blog Bot <${{ secrets.EMAIL_USERNAME }}>
           body: |
-            A new blog draft is waiting for review. It is not live yet.
+            A new blog post was drafted. It merges itself and goes live once
+            Site Checks pass, usually within a few minutes. To stop it, close
+            the pull request before then.
 
             Title: ${{ env.BLOG_TITLE }}
             Date: ${{ env.BLOG_DATE }}
             Preview: ${{ steps.pr.outputs.preview }}
             Review: ${{ steps.pr.outputs.url }}
 
-            After you merge the pull request it goes live at
+            Once merged it goes live at
             https://www.steadiday.com/blog/${{ env.BLOG_FILENAME }}
             (that address shows a 404 until then)
 
