@@ -731,6 +731,29 @@ TOPIC_CATEGORIES = [
 ]
 
 # =============================================================================
+# PRODUCT TOPICS — Thursday (pool) posts come from here first.
+# Long-tail medication and caregiving searches that sit next to what SteadiDay
+# does. Search Console showed these searches reaching the two app guides at
+# positions 30-65 while news posts drew almost nothing (Dec 2026). Each post
+# links to those guides to build them up. Keywords are real query shapes.
+# =============================================================================
+MED_HUB_URL = "https://www.steadiday.com/blog/best-medication-reminder-apps-seniors.html"
+CAREGIVER_HUB_URL = "https://www.steadiday.com/blog/medication-tracker-app-for-caregivers.html"
+PRODUCT_TOPICS = [
+    {"topic": "How to keep track of a parent's medications from far away", "keyword": "track parent medication remotely", "category": "Medication Tips"},
+    {"topic": "Missed-dose alerts: how caregivers find out when a dose is skipped", "keyword": "missed dose alert for caregivers", "category": "Technology"},
+    {"topic": "Pill organizers vs phone alerts: which helps you take doses on time", "keyword": "pill organizer vs medication reminder app", "category": "Medication Tips"},
+    {"topic": "How to set up medication reminders on an older parent's phone", "keyword": "set up medication reminders for elderly parent", "category": "Technology"},
+    {"topic": "Helping a parent with memory loss take medicines on time", "keyword": "medication reminders for dementia patients", "category": "Brain Health"},
+    {"topic": "What to include on a medication list for an elderly parent", "keyword": "medication list for elderly parent", "category": "Medication Tips"},
+    {"topic": "Building a daily medication schedule when you take many pills", "keyword": "medication schedule for elderly", "category": "Medication Tips"},
+    {"topic": "How siblings can share a parent's medication schedule", "keyword": "share medication schedule with family", "category": "Relationships"},
+    {"topic": "Low-tech ways to remember pills without a smartphone", "keyword": "medication reminder without smartphone", "category": "Safety"},
+    {"topic": "What to do when an elderly parent refuses to take medication", "keyword": "elderly parent refuses medication", "category": "Medication Tips"},
+    {"topic": "Refill reminders: making sure a parent never runs out of medicine", "keyword": "medication refill reminder for seniors", "category": "Medication Tips"},
+]
+
+# =============================================================================
 # Image and video pools (fallback only — dynamic search is the primary source)
 # =============================================================================
 
@@ -1067,6 +1090,16 @@ Return ONLY: VIDEO_ID: [id]\nVIDEO_TITLE: [title]\nVIDEO_CHANNEL: [channel]\nOr:
     except Exception as e: print(f"  Video search failed: {e}, using fallback")
     return None
 
+def select_product_topic(existing_posts):
+    """First unused PRODUCT_TOPICS entry, in list order. No category cooldown:
+    these are meant to run every Thursday."""
+    for td in PRODUCT_TOPICS:
+        slug_words = re.sub(r'[^a-z0-9\s]','',td['topic'].lower()).split()[:5]
+        dup,_,_ = is_duplicate(td['topic'],'-'.join(slug_words),existing_posts)
+        if not dup: return dict(td, product=True)
+    return None
+
+
 def select_unique_topic(existing_posts):
     recent_cats = get_recent_categories(existing_posts)
     print(f"  Recent categories (last {CATEGORY_COOLDOWN_WINDOW}): {recent_cats}")
@@ -1381,6 +1414,13 @@ Reference specific studies, guidelines, or data where relevant."""
     angle_instruction = ""
     if topic_data.get('angle'): angle_instruction = f"\nANGLE: {topic_data['angle']}"
     if topic_data.get('source'): angle_instruction += f"\nSOURCE: {topic_data['source']}"
+    if topic_data.get('product'):
+        angle_instruction += (
+            "\nPRODUCT TOPIC: write a practical how-to for adults 50+ and the family who help them."
+            f"\nInclude a link to {MED_HUB_URL} (anchor text about medication reminders for seniors)"
+            f" and a link to {CAREGIVER_HUB_URL} (anchor text about medication tracker apps for caregivers),"
+            " each once, where they genuinely help the reader. Say what tools can and cannot do;"
+            " do not claim features for any app beyond what those guides say.")
     prompt = f"""You are a health and wellness writer for SteadiDay, an app for adults 50+.
 Write a blog post about: "{topic}"
 {angle_instruction}
@@ -1817,7 +1857,9 @@ def main():
         td = pick_news_topic(client,existing,excluded_cats,rejected)
     else:
         print("Selecting from topic pool...")
-        td = select_unique_topic(existing)
+        td = select_product_topic(existing)
+        if td: print("  Product topic (medication/caregiving)")
+        else: td = select_unique_topic(existing)
         if td is None:
             print("All pool topics used! Switching to news-driven...")
             td = pick_news_topic(client,existing,excluded_cats,rejected)
