@@ -452,7 +452,7 @@ def get_recent_categories(existing_posts, window=CATEGORY_COOLDOWN_WINDOW):
 
 
 def get_content_summaries(existing_posts, limit=15):
-    summaries = [f"- [{p.get('category', 'Wellness')}] \"{p['title']}\"" + (f" — {p['meta_desc']}" if p.get('meta_desc') else "") for p in existing_posts[:limit] if p['title']]
+    summaries = [f"- [{p.get('category', 'Wellness')}] \"{p['title']}\"" + (f" — {p['meta_desc']}" if p.get('meta_desc') else "") + f" (URL: https://www.steadiday.com/blog/{p['filename']})" for p in existing_posts[:limit] if p['title']]
     return "\n".join(summaries) if summaries else "None yet."
 
 
@@ -1329,6 +1329,23 @@ CONTENT:
     return title, meta, content
 
 
+def drop_invented_blog_links(content, existing_posts):
+    """Unwrap <a> tags pointing at steadiday.com/blog/ pages that don't exist.
+
+    The model sometimes invents dateless slugs (e.g. /blog/norovirus-older-adults-...),
+    which fail Site Checks. Keep the link text, drop the dead link."""
+    known = {p['filename'] for p in existing_posts}
+    def fix(m):
+        url, text = m.group(1), m.group(2)
+        target = url.split('#')[0].split('?')[0].rstrip('/').rsplit('/', 1)[-1]
+        if target in known or target in ('', 'blog', 'index.html'):
+            return m.group(0)
+        print(f"  🔗 Removed invented internal link: {url}")
+        return text
+    return re.sub(r'<a\s[^>]*?href="(https?://(?:www\.)?steadiday\.com/blog/[^"]*)"[^>]*>(.*?)</a>',
+                  fix, content, flags=re.S)
+
+
 def generate_blog_post(topic_data, existing_posts, client):
     topic, keyword, category = topic_data["topic"], topic_data["keyword"], topic_data.get("category","Wellness")
     images = get_images_for_category(category, topic=topic, client=client)
@@ -1408,7 +1425,7 @@ SEO REQUIREMENTS:
 - Use the primary keyword once in the first paragraph and once in a section heading.
   If the keyword is not grammatical as written (e.g. "chronic worry seniors"),
   use a natural form of it ("chronic worry in seniors"). Never use it more than 3 times.
-- Include 2-3 internal links to related posts on steadiday.com/blog/ if relevant topics exist
+- Include 2-3 internal links to related posts if relevant topics exist. Link ONLY to a URL from the existing-posts list above, copied exactly (they include the date, e.g. https://www.steadiday.com/blog/2026-11-26-...html). Never invent or shorten a blog URL.
 - Primary keyword for SEO: "{keyword}"
 
 CONTENT REQUIREMENTS:
@@ -1479,6 +1496,7 @@ CONTENT:
     if video:
         content = content.replace("[VIDEO]", f'<div class="video-container"><iframe src="https://www.youtube-nocookie.com/embed/{video["id"]}" title="{video["title"]}" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="video-caption">Video: {video["title"]} -- {video["channel"]}</p>')
     content = re.sub(r'\[IMAGE_\d+\]','',content).replace("[VIDEO]",'')
+    content = drop_invented_blog_links(content, existing_posts)
     slug = '-'.join(re.sub(r'[^a-z0-9\s]','',title.lower()).split()[:5])
     faqs = extract_faqs_from_content(content)
     if faqs:
