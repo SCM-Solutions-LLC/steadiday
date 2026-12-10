@@ -1,7 +1,9 @@
 name: Generate Twice-Weekly Blog Post
 on:
   schedule:
-    # Monday: news-driven topic (timely, current events)
+    # Monday: topic pool, except the first Monday of the month, which is
+    # news-driven. News posts fade within weeks in search; evergreen posts
+    # keep earning impressions (SEO review 2026-12-09).
     - cron: '17 9 * * 1'
     # Thursday: topic pool (evergreen content)
     - cron: '17 9 * * 4'
@@ -61,12 +63,12 @@ jobs:
           elif [ "$USE_NEWS" = "true" ]; then
             echo "args=--news" >> $GITHUB_OUTPUT
             echo "Mode: News-driven (manual trigger)"
-          elif [ "$DAY_OF_WEEK" = "1" ]; then
+          elif [ "$DAY_OF_WEEK" = "1" ] && [ "$(date +%-d)" -le 7 ]; then
             echo "args=--news" >> $GITHUB_OUTPUT
-            echo "Mode: News-driven (Monday schedule)"
+            echo "Mode: News-driven (first Monday of the month)"
           else
             echo "args=" >> $GITHUB_OUTPUT
-            echo "Mode: Topic pool (Thursday schedule)"
+            echo "Mode: Topic pool (Thursday, or a Monday after the first)"
           fi
           
           # Log recent blog categories for debugging
