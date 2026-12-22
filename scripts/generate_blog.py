@@ -15,6 +15,9 @@ v5.8 changes (copy that reads as written by a person):
   posts before they publish, so claiming a review was false.
 - The CTA no longer says every feature is free, and the feature list a
   post may call free now matches the Free plan on pricing.html.
+- Dedup: numbers and title scaffolding ("6 Steps to Take") no longer count
+  as a shared theme, and a duplicate-check reply in the wrong format is
+  read from its last line, then asked once more, before failing closed.
 
 
 v5.7 changes (SEO / E-E-A-T enhancements):
@@ -340,6 +343,27 @@ def get_content_words(text):
     return {_stem(w) for w in raw}
 
 
+# Title scaffolding from the writing-style templates ("6 Steps to Take",
+# "What to Know", "Questions to Ask"). Two posts on unrelated subjects share
+# these, so they must not count as a shared theme. On 2026-12-17 a sugar-
+# rationing post was blocked as a duplicate of an anti-VEGF post on
+# {'step', '6', 'take'} alone.
+FORMAT_WORDS = {_stem(w) for w in (
+    'step', 'steps', 'take', 'thing', 'things', 'sign', 'signs', 'way', 'know',
+    'need', 'needs', 'question', 'questions', 'ask', 'mistake', 'mistakes',
+    'fact', 'facts', 'reason', 'reasons', 'myth', 'myths', 'truth', 'new',
+    'now', 'today', 'matter', 'matters', 'mean', 'means', 'start', 'checklist',
+    'plan', 'change', 'changes', 'doctor', 'older', 'age', 'aging', 'year',
+    'years', 'should', 'must', 'wish', 'known', 'here', 'why', 'get', 'make')}
+
+
+def get_theme_words(text):
+    """Content words that can signal a shared subject: no numbers, no
+    template scaffolding, no words under 4 letters."""
+    return {w for w in get_content_words(text)
+            if w.isalpha() and len(w) >= 4 and w not in FORMAT_WORDS}
+
+
 def _days_between(date_str_a, date_str_b):
     """Days between two YYYY-MM-DD strings. Returns None if either is invalid."""
     try:
@@ -363,14 +387,15 @@ def is_duplicate(new_title, new_slug, existing_posts, threshold_title=0.75, thre
             return (True, f"Title similarity {SequenceMatcher(None, ntl, etl).ratio():.2f}", post['filename'])
         if SequenceMatcher(None, nsl, esl).ratio() >= threshold_slug:
             return (True, f"Slug similarity {SequenceMatcher(None, nsl, esl).ratio():.2f}", post['filename'])
-        new_words, existing_words = get_content_words(new_title), get_content_words(post['title'])
+        new_words, existing_words = get_theme_words(new_title), get_theme_words(post['title'])
         if new_words and existing_words:
             overlap = new_words & existing_words
             min_len = min(len(new_words), len(existing_words))
             # Tighter rule for recent posts: any 2+ distinctive-keyword overlap
             # is a thematic duplicate, regardless of ratio. This catches cases
-            # like back-to-back Alzheimer's drug posts that share only
-            # {alzheimers, 2026} but cover the same subject.
+            # like back-to-back Alzheimer's drug posts that share few words
+            # but cover the same subject. Numbers and template words
+            # (FORMAT_WORDS) never count; the semantic check covers the rest.
             days = _days_between(today_str, post.get('date', ''))
             if days is not None and days <= RECENT_THEME_WINDOW_DAYS and len(overlap) >= 2:
                 return (True, f"Recent-post theme overlap ({overlap}, {days}d ago)", post['filename'])
@@ -426,7 +451,14 @@ Flag as DUPLICATE if the proposed post would:
 Reply with ONLY: UNIQUE or DUPLICATE OF: [existing title]"""
 
     result = ask_claude(client, prompt).strip()
-    return parse_semantic_verdict(result)
+    is_dup, reason = parse_semantic_verdict(result)
+    if is_dup and reason.startswith("Unrecognized"):
+        # The model sometimes reasons out loud instead of answering in the
+        # format. Ask once more for the bare verdict before failing closed.
+        retry = ask_claude(client, prompt + "\n\nYour reply must be exactly one line: "
+                           "UNIQUE, or DUPLICATE OF: [existing title]. No analysis.").strip()
+        is_dup, reason = parse_semantic_verdict(retry)
+    return is_dup, reason
 
 
 def parse_semantic_verdict(reply):
@@ -444,6 +476,13 @@ def parse_semantic_verdict(reply):
         return False, ""
     if norm.startswith("DUPLICATE"):
         return True, reply
+    # A reply that reasons first and gives the verdict on its last line.
+    lines = [l for l in reply.strip().splitlines() if l.strip()]
+    last = re.sub(r'^[^A-Za-z]+', '', lines[-1]).upper() if lines else ""
+    if last.startswith("UNIQUE") and "DUPLICATE" not in last:
+        return False, ""
+    if last.startswith("DUPLICATE"):
+        return True, lines[-1].strip()
     return True, f"Unrecognized duplicate-check reply (treated as duplicate): {reply[:200]!r}"
 
 
