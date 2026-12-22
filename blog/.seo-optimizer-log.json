@@ -753,5 +753,73 @@
     "target_queries": [],
     "edits_made": [],
     "baseline": {}
+  },
+  {
+    "date": "2026-12-22",
+    "file": "blog/2026-08-27-how-seniors-can-start-walking.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "one_sentence_added_linking_strength_training_guide",
+      "sitemap lastmod 2026-12-22"
+    ],
+    "baseline": {
+      "window": "2026-11-23_to_2026-12-20",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 10.3
+    },
+    "note": "Step 4b inbound link to blog/2026-12-21-strength-training-for-older-adults.html"
+  },
+  {
+    "date": "2026-12-22",
+    "file": "blog/2026-09-03-5-balance-lessons-that-could.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "anchor_on_existing_phrase_resistance_training",
+      "sitemap lastmod 2026-12-22"
+    ],
+    "baseline": {
+      "window": "2026-11-23_to_2026-12-20",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    },
+    "note": "Step 4b inbound link to blog/2026-12-21-strength-training-for-older-adults.html"
+  },
+  {
+    "date": "2026-12-22",
+    "file": "blog/2026-07-09-health-screenings-over-50-you.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "one_sentence_added_linking_patient_portal_guide",
+      "sitemap lastmod 2026-12-22"
+    ],
+    "baseline": {
+      "window": "2026-11-23_to_2026-12-20",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7.0
+    },
+    "note": "Step 4b inbound link to blog/2026-12-04-patient-portal-guide-for-seniors.html"
+  },
+  {
+    "date": "2026-12-22",
+    "file": "index.html (homepage From the Blog cards refresh - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "added 2026-12-21 strength training card, dropped 2026-11-26 prescription savings card"
+    ],
+    "baseline": {}
+  },
+  {
+    "date": "2026-12-22",
+    "file": "(no title/meta/FAQ edits this run - link week, day 22)",
+    "target_queries": [],
+    "edits_made": [],
+    "notes": "Both quick wins ('medication management tools for older adults' pos 9.5/31 imp; 'medication reminders' pos 19.4/21 imp) map to best-medication-reminder-apps-seniors, which was already retitled, so it is links-only.",
+    "baseline": {}
   }
 ]
