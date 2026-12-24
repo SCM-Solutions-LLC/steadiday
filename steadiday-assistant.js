@@ -61,7 +61,7 @@
         {
             q: 'How does fall detection work?',
             keys: ['safety session', 'fall', 'falling', 'fell', 'fall detection', 'falls', 'detect fall', 'tumble', 'alway on', 'always on protection'],
-            a: 'Tap Start Safety Session on the home screen and keep SteadiDay open. It watches for hard falls until the session ends, so your parent has to start a new one each time. If it detects a fall, a 30-second countdown starts. If nobody responds, the app tries to text their trusted contacts with their location. It can miss falls, and it is not a substitute for a medical alert service.',
+            a: 'Tap Start Safety Session on the home screen and keep SteadiDay open. It watches for hard falls until the session ends, so your parent has to start a new one each time. If it detects a fall, a full-screen alert asks if they’re okay, with a button to call 911. Don’t rely on it to contact anyone for them. It can miss falls, and it is not a substitute for a medical alert service.',
             link: 'fall-detection.html',
             linkText: 'See how fall detection works'
         },
@@ -89,7 +89,7 @@
         {
             q: 'What can I see as a trusted contact?',
             keys: ['trusted contact', 'contact', 'alert', 'notified', 'text message', 'who gets told', 'emergency contact'],
-            a: 'If a fall is detected during a Safety Session and your parent doesn’t respond within 30 seconds, the app tries to text you their location. If they use SOS, they can call you, or send you a ready-written text from their Messages app. They can also send you a Care Summary, which is a message listing the day’s check-in, medicines and tasks. Nothing else is shared with you.',
+            a: 'Only what your parent sends you. If they use SOS, they can call you, or send you a ready-written text from their Messages app. They can also send you a Care Summary, which is a message listing the day’s check-in, medicines and tasks. Nothing else is shared with you.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
@@ -110,7 +110,7 @@
         {
             q: 'Is my parent’s information private?',
             keys: ['privacy', 'private', 'data', 'secure', 'security', 'who can see', 'sell data', 'tracking', 'confidential', 'gdpr', 'hipaa'],
-            a: 'Their data is stored on their iPhone and protected by its built-in security. It is shared only when they send it, such as an SOS text or a Care Summary, or when a fall alert goes out. Apple Health data stays on their device.',
+            a: 'Their data is stored on their iPhone and protected by its built-in security. It is shared only when they send it, such as an SOS text or a Care Summary. Apple Health data stays on their device.',
             link: 'privacy.html',
             linkText: 'Read the privacy policy'
         },
