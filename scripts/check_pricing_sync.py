@@ -227,6 +227,13 @@ UNRELEASED_RE = re.compile(
     r"\$(?:3\.99|29\.99|99\.99)", re.I)
 
 
+# 1.2.19 is not confirmed to deliver its automatic text after a fall, so the
+# site must not promise one. 1.4.0 does; this goes when that version ships.
+FALL_TEXT_RE = re.compile(
+    r"tries to text|(?:automatically|automatic(?:ally)?)\s+(?:text|alert)s?\b|"
+    r"alert texts?\b|fall alert goes out|screenshot-07-fall-detection", re.I)
+
+
 def check_free_only():
     problems = []
     pages = [CANONICAL, SUMMARY, ROOT / "fall-detection.html", GENERATOR]
@@ -236,13 +243,18 @@ def check_free_only():
         if path == GENERATOR:
             text = "\n".join(l for l in text.splitlines()
                              if not l.lstrip().startswith("#"))
-        for hit in sorted({m.group(0) for m in UNRELEASED_RE.finditer(text)}):
+        hits = {m.group(0) for m in UNRELEASED_RE.finditer(text)}
+        # Blog posts use these words about other products, so only check ours.
+        if path.parent != ROOT / "blog" or "steadiday" in path.name:
+            hits |= {m.group(0) for m in FALL_TEXT_RE.finditer(text)}
+        for hit in sorted(hits):
             problems.append(f'{path.relative_to(ROOT)} mentions "{hit}"')
     entries = kb_entries(ASSISTANT.read_text(encoding="utf-8"))
     if not entries:
         problems.append(f"no knowledge base entries found in {ASSISTANT.name}")
     for entry in entries:
-        for hit in UNRELEASED_RE.findall(entry["q"] + " " + entry["a"]):
+        answer = entry["q"] + " " + entry["a"]
+        for hit in UNRELEASED_RE.findall(answer) + FALL_TEXT_RE.findall(answer):
             problems.append(f'the assistant answer "{entry["q"]}" mentions "{hit}"')
     if problems:
         print("FAILED: pricing.html offers no paid plan, but the site still sells one\n"
