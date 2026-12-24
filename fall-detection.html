@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free Fall Detection App for iPhone, No Watch Needed | SteadiDay</title>
-    <meta name="description" content="SteadiDay uses your parent's iPhone to watch for hard falls and texts you their location if they don't respond in 30 seconds. Free, with no watch to buy.">
+    <meta name="description" content="Start a Safety Session and SteadiDay uses the iPhone's own sensors to watch for hard falls. How it works, what it can miss and who should pick a watch.">
     <meta name="robots" content="index, follow">
     <meta name="apple-itunes-app" content="app-id=6758526744">
     <link rel="canonical" href="https://www.steadiday.com/fall-detection.html">
@@ -20,8 +20,8 @@
     <meta property="og:url" content="https://www.steadiday.com/fall-detection.html">
     <meta property="og:site_name" content="SteadiDay">
     <meta property="og:title" content="Free Fall Detection App for iPhone, No Watch Needed">
-    <meta property="og:description" content="SteadiDay uses your parent's iPhone to watch for hard falls and texts you their location if they don't respond in 30 seconds. Free, with no watch to buy.">
-    <meta property="og:image" content="https://www.steadiday.com/assets/og-image.png?v=2">
+    <meta property="og:description" content="Start a Safety Session and SteadiDay uses the iPhone's own sensors to watch for hard falls. How it works, what it can miss and who should pick a watch.">
+    <meta property="og:image" content="https://www.steadiday.com/assets/og-image-1.2.19.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/icon.jpeg">
     <script type="application/ld+json">
@@ -42,7 +42,15 @@
             "name": "Is fall detection really free in SteadiDay?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Fall detection, the automatic alert text and one trusted contact are on the free plan, with no card to enter. Premium adds unlimited trusted contacts and the wellness tools."
+                "text": "Yes. Every feature in the current version is free, with no card to enter and no in-app purchases. You can add as many trusted contacts as you need."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does it work with the phone locked or another app open?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Don't count on it. Keep SteadiDay open on the screen while a Safety Session is running. If your parent switches to another app, the session can pause, and closing SteadiDay ends it."
             }
         },
         {
@@ -50,7 +58,7 @@
             "name": "Does SteadiDay call 911 after a fall?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don't respond within 30 seconds, SteadiDay texts their trusted contacts, and one of those people needs to call them or call 911."
+                "text": "Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don't respond within 30 seconds, SteadiDay tries to text their trusted contacts, and one of those people needs to call them or call 911."
             }
         },
         {
@@ -74,7 +82,7 @@
             "name": "Do I need the app to get the alerts?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Alerts arrive as ordinary text messages with your parent's name and map links to their location. You don't need an iPhone, the app or an account."
+                "text": "No. Alerts are ordinary text messages with your parent's name and, if location is allowed, where they are. You don't need an iPhone, the app or an account."
             }
         }
     ]
@@ -348,11 +356,11 @@
         <div class="container">
             <div>
                 <h1>Free fall detection on your parent&rsquo;s iPhone</h1>
-                <p class="fd-lead">SteadiDay watches for hard falls using the phone your parent already carries. If they don&rsquo;t respond within 30 seconds, it texts you where they are. There is no watch to buy and no monthly fee.</p>
+                <p class="fd-lead">Start a Safety Session and SteadiDay watches for hard falls using the phone your parent already carries. If they don&rsquo;t respond within 30 seconds, it tries to text you where they are. There is no watch to buy and no monthly fee.</p>
                 <a href="https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=fall_detection&mt=8" class="app-store-badge" aria-label="Download SteadiDay on the App Store">
                         <img src="assets/app-store-badge.svg" alt="Download on the App Store">
                     </a>
-                <p class="fd-note">SteadiDay texts the people your parent chooses. It is not an emergency service, it does not call 911 by itself, and it can&rsquo;t detect every fall.</p>
+                <p class="fd-note">It works only while a session is running and SteadiDay is open. It is not an emergency service, it does not call 911 by itself, and it can&rsquo;t detect every fall.</p>
             </div>
             <div class="fd-phone">
                 <img src="assets/screenshot-07-fall-detection.png" alt="SteadiDay fall alert asking Are you okay, with a countdown, an I&rsquo;m Okay button and a Call 911 Now button" width="1320" height="2868">
@@ -368,7 +376,7 @@
                 <li><strong>The phone asks if they&rsquo;re okay.</strong> A full-screen alert starts a 30-second countdown.</li>
                 <li><strong>If they&rsquo;re fine, they tap I&rsquo;m Okay.</strong> The alert closes and nobody is texted.</li>
                 <li><strong>If they need help and can reach the phone,</strong> they can tap Call 911 Now.</li>
-                <li><strong>If they don&rsquo;t respond, SteadiDay texts their trusted contacts.</strong> The text has their name, map links to their location and, when available, a live-location link.</li>
+                <li><strong>If they don&rsquo;t respond, SteadiDay tries to text their trusted contacts.</strong> The text has their name and, if location is allowed, where they are. If it can&rsquo;t be sent, the screen shows buttons to call 911 or to text or call a contact by hand.</li>
             </ol>
             <p>If you get one of these texts, call your parent straight away. If they don&rsquo;t answer, or they&rsquo;re hurt, call 911. If you live in a different area from them, tell the dispatcher their location first.</p>
         </div>
@@ -378,15 +386,16 @@
     <section class="fd-section warm">
         <div class="container">
             <h2>What it needs to work</h2>
-            <p>Set these up together, on your parent&rsquo;s phone. If one of the first three is missing, fall protection is limited or can&rsquo;t text you.</p>
+            <p>Set these up together, on your parent&rsquo;s phone.</p>
             <ul>
-                <li><strong>A trusted contact.</strong> The free plan includes one. Premium removes the limit.</li>
-                <li><strong>A free SteadiDay account.</strong> The app uses it to send the automatic texts.</li>
-                <li><strong>iPhone Location set to Always.</strong> This keeps the app watching while the phone is locked or another app is open.</li>
-                <li><strong>Always-on Protection switched on.</strong> You turn it on once, in Safety settings. Leave the app running in the background. Swiping it closed or restarting the phone stops protection until SteadiDay is opened again.</li>
+                <li><strong>A trusted contact.</strong> Add yourself, and anyone else who could answer quickly.</li>
+                <li><strong>A Safety Session.</strong> Your parent taps Start Safety Session on the home screen. Nothing is watched until they do, and they need to start a new one each time.</li>
+                <li><strong>SteadiDay open on the screen.</strong> Closing the app ends the session, and switching to another app can pause it.</li>
+                <li><strong>The phone on them.</strong> A pocket works. A table or a charger doesn&rsquo;t.</li>
+                <li><strong>Location allowed.</strong> Without it, the text can&rsquo;t say where they are.</li>
                 <li><strong>An internet connection.</strong> Without one, the alert text can&rsquo;t be sent.</li>
             </ul>
-            <p>Once it&rsquo;s set up, send yourself a test alert so you both know what the text looks like. While protection is on, the phone sends its approximate location to our server so the live link can work. Nobody gets that link unless your parent shares it or an alert goes out. The <a href="privacy.html#information">privacy policy</a> has the details.</p>
+            <p>This suits a set stretch of time, such as a walk or an afternoon in the garden. It doesn&rsquo;t suit round-the-clock cover. The alert text depends on the phone&rsquo;s connection and the carrier, so don&rsquo;t make it your only plan. The <a href="privacy.html#information">privacy policy</a> has the details on data.</p>
         </div>
     </section>
 
@@ -420,13 +429,13 @@
                     </tr>
                     <tr role="row">
                         <th scope="row" role="rowheader">Main weakness</th>
-                        <td role="cell" data-label="SteadiDay on iPhone">Only works if the phone is on them, and someone has to see the text</td>
+                        <td role="cell" data-label="SteadiDay on iPhone">Off until they start a session, needs the app open, and someone has to see the text</td>
                         <td role="cell" data-label="Apple Watch">Has to be worn and charged</td>
                         <td role="cell" data-label="Medical alert system">Ongoing cost, and it has to be worn</td>
                     </tr>
                 </tbody>
             </table>
-            <p><strong>Choose a medical alert system</strong> if your parent lives alone, has fallen before, or has nobody who can answer a text quickly. <strong>Choose an Apple Watch</strong> if they will wear and charge it and you want emergency services called automatically. <strong>Choose SteadiDay</strong> if they keep their iPhone on them, won&rsquo;t wear a device, and have someone who will see the text.</p>
+            <p><strong>Choose a medical alert system</strong> if your parent lives alone, has fallen before, or has nobody who can answer a text quickly. <strong>Choose an Apple Watch</strong> if they will wear and charge it and you want emergency services called automatically. <strong>Choose SteadiDay</strong> if they won&rsquo;t wear a device, are happy to start a session when they want cover, and have someone who will see the text.</p>
             <p class="fd-sources">Sources: Apple on <a href="https://support.apple.com/guide/watch/apd34c409704">Fall Detection</a>, NCOA on <a href="https://www.ncoa.org/product-resources/medical-alert-systems/medical-alert-systems-cost/">medical alert costs</a> and AARP on <a href="https://www.aarp.org/caregiving/home-care/best-medical-alert-systems-with-fall-detection/">systems with fall detection</a>. Checked December 24, 2026.</p>
         </div>
     </section>
@@ -438,15 +447,18 @@
             <h3>Can an iPhone detect a fall without an Apple Watch?</h3>
             <p>Not with Apple&rsquo;s own feature, which runs on Apple Watch. iPhone 14 and later have Crash Detection, but that is for severe car crashes. An app such as SteadiDay can use the iPhone&rsquo;s sensors to watch for hard falls, as long as the phone is on the person when they fall.</p>
             <h3>Is fall detection really free in SteadiDay?</h3>
-            <p>Yes. Fall detection, the automatic alert text and one trusted contact are on the free plan, with no card to enter. Premium adds unlimited trusted contacts and the wellness tools.</p>
+            <p>Yes. Every feature in the current version is free, with no card to enter and no in-app purchases. You can add as many trusted contacts as you need.</p>
+            <h3>Does it work with the phone locked or another app open?</h3>
+            <p>Don&rsquo;t count on it. Keep SteadiDay open on the screen while a Safety Session is running. If your parent switches to another app, the session can pause, and closing SteadiDay ends it.</p>
+
             <h3>Does SteadiDay call 911 after a fall?</h3>
-            <p>Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don&rsquo;t respond within 30 seconds, SteadiDay texts their trusted contacts, and one of those people needs to call them or call 911.</p>
+            <p>Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don&rsquo;t respond within 30 seconds, SteadiDay tries to text their trusted contacts, and one of those people needs to call them or call 911.</p>
             <h3>What if my parent falls and their phone is in another room?</h3>
             <p>SteadiDay won&rsquo;t detect it. The app relies on the sensors in the iPhone, so the phone has to be on them. If your parent often leaves the phone on a counter or charger, a watch or a wearable alert button is a better choice.</p>
             <h3>What happens if it&rsquo;s a false alarm?</h3>
             <p>Your parent taps I&rsquo;m Okay before the countdown ends and no text is sent. False alarms do happen, because dropping the phone or moving suddenly can look like a fall to its sensors.</p>
             <h3>Do I need the app to get the alerts?</h3>
-            <p>No. Alerts arrive as ordinary text messages with your parent&rsquo;s name and map links to their location. You don&rsquo;t need an iPhone, the app or an account.</p>
+            <p>No. Alerts are ordinary text messages with your parent&rsquo;s name and, if location is allowed, where they are. You don&rsquo;t need an iPhone, the app or an account.</p>
             <h3>How can we lower the risk of a fall?</h3>
             <p>More than one in four older adults falls each year, and fewer than half tell their doctor, <a href="https://www.cdc.gov/falls/data-research/facts-stats/index.html">according to the CDC</a>. Ask your parent if they have fallen, and raise it at their next appointment. Our <a href="blog/2026-09-03-5-balance-lessons-that-could.html">guide to balance exercises</a> covers what helps at home.</p>
         </div>
@@ -456,7 +468,7 @@
     <section class="fd-cta">
         <div class="container">
             <h2>Set it up on your next visit</h2>
-            <p>It takes about five minutes, and there&rsquo;s no card to enter. <a href="pricing.html">See what&rsquo;s free</a>.</p>
+            <p>It takes about five minutes, and there&rsquo;s no card to enter. <a href="pricing.html">See what&rsquo;s included</a>.</p>
             <a href="https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=fall_detection&mt=8" class="app-store-badge" aria-label="Download SteadiDay on the App Store">
                         <img src="assets/app-store-badge.svg" alt="Download on the App Store">
                     </a>
