@@ -201,7 +201,8 @@
     }
 
     /* ==================== HERO ==================== */
-    .fd-hero { padding: 4rem 0; }
+    /* Same surfaces as the homepage: mint hero, warm cream, soft green close */
+    .fd-hero { padding: 4rem 0; background: linear-gradient(135deg, var(--light-green) 0%, var(--white) 100%); }
     .fd-hero .container { display: grid; grid-template-columns: 1fr 280px; gap: 4rem; align-items: center; max-width: 1000px; }
     .fd-hero h1 { font-size: var(--text-3xl); margin-bottom: 1rem; }
     .fd-lead { font-size: var(--text-md); color: var(--text-muted); margin-bottom: 1.5rem; }
@@ -215,6 +216,7 @@
     /* ==================== BODY SECTIONS ==================== */
     .fd-section { padding: 4rem 0; }
     .fd-section.alt { background: var(--off-white); }
+    .fd-section.warm { background: var(--cream); }
     .fd-section .container { max-width: 800px; }
     .fd-section h2 { font-size: var(--text-xl); margin-bottom: 1rem; }
     .fd-section p { margin-bottom: 1rem; }
@@ -231,7 +233,7 @@
     .fd-table tbody th { font-weight: 600; color: var(--text-dark); width: 19%; }
 
     /* ==================== CTA ==================== */
-    .fd-cta { padding: 4rem 0; text-align: center; background: var(--off-white); }
+    .fd-cta { padding: 4rem 0; text-align: center; background: linear-gradient(180deg, var(--off-white) 0%, #EDF5F0 100%); }
     .fd-cta h2 { font-size: var(--text-xl); margin-bottom: 0.5rem; }
     .fd-cta p { color: var(--text-muted); margin-bottom: 1.5rem; }
 
@@ -359,7 +361,7 @@
     </section>
 
     <!-- ==================== WHAT HAPPENS ==================== -->
-    <section class="fd-section alt">
+    <section class="fd-section">
         <div class="container">
             <h2>What happens after a hard fall</h2>
             <ol>
@@ -373,7 +375,7 @@
     </section>
 
     <!-- ==================== SETUP ==================== -->
-    <section class="fd-section">
+    <section class="fd-section warm">
         <div class="container">
             <h2>What it needs to work</h2>
             <p>Set these up together, on your parent&rsquo;s phone. If one of the first three is missing, fall protection is limited or can&rsquo;t text you.</p>
