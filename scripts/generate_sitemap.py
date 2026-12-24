@@ -16,6 +16,7 @@ WEBSITE_URL = "https://www.steadiday.com"
 # Priority and change frequency settings
 PAGE_CONFIG = {
     "index.html": {"priority": "1.0", "changefreq": "weekly"},
+    "fall-detection.html": {"priority": "0.8", "changefreq": "monthly"},
     "security.html": {"priority": "0.5", "changefreq": "monthly"},
     "privacy.html": {"priority": "0.3", "changefreq": "monthly"},
     "terms.html": {"priority": "0.3", "changefreq": "monthly"},

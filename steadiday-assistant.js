@@ -61,14 +61,14 @@
         {
             q: 'Does my parent need to create an account?',
             keys: ['account', 'sign up', 'signup', 'register', 'login', 'log in', 'sign in', 'email required'],
-            a: 'Not to use the app. They can add medicines, set reminders, use Simple Mode, press SOS to call 911 and call a trusted contact without signing up. A free account switches on the features that reach other people: the automatic alert texts sent when a fall is detected or SOS is pressed, the live-location link, and Share Activity. It costs nothing, takes about a minute, and is how we confirm an alert is coming from a real phone and not a stranger.',
+            a: 'Not to use the app. They can add medicines, set reminders, use Simple Mode, and use SOS to call 911 or text a trusted contact without signing up. A free account switches on the features that reach other people: the automatic text sent after a detected fall, the live-location link, and Share Activity. SOS texts don’t need an account, because your parent sends them from their own Messages app. The account costs nothing, takes about a minute, and is how we confirm an alert is coming from a real phone and not a stranger.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
         {
             q: 'How does Emergency SOS work?',
             keys: ['sos', 'emergency', '911', 'panic button', 'help button', 'call for help', 'emergency button'],
-            a: 'Emergency SOS is one tap on the home screen and it is free. Pressing it calls 911, and with a free account your trusted contacts are texted automatically with your location at the same time. One tap also calls a trusted contact directly if that is what is needed instead.',
+            a: 'Emergency SOS is one tap on the home screen and it is free. It opens three choices: call 911, text your trusted contacts, or call one of them. The text is written for you, with your location if it is available, and opens in Messages. You have to tap send. It does not go out by itself.',
             link: 'index.html#features',
             linkText: 'See how SOS works'
         },
@@ -76,7 +76,7 @@
             q: 'How does fall detection work?',
             keys: ['fall', 'falling', 'fell', 'fall detection', 'falls', 'detect fall', 'tumble', 'alway on', 'always on protection'],
             a: 'Turn on Always-on Protection once and it stays on — there is no session to remember to start. SteadiDay watches for hard falls in the background, and if one is detected with no response within 30 seconds, your trusted contacts are texted automatically with your location. It needs a free SteadiDay account to send those texts and iPhone Location set to Always. If either is missing, the app says protection is limited rather than letting you assume you are covered.',
-            link: 'index.html#features',
+            link: 'fall-detection.html',
             linkText: 'See how fall detection works'
         },
         {
@@ -103,7 +103,7 @@
         {
             q: 'What can I see as a trusted contact?',
             keys: ['trusted contact', 'contact', 'alert', 'notified', 'text message', 'who gets told', 'emergency contact'],
-            a: 'You are alerted the moment your parent uses the SOS button or a fall is detected. If they choose to share a Care Summary, you also get a daily "everything’s okay" without having to check in. Their day-to-day data stays private unless they decide to share it.',
+            a: 'If a fall is detected and your parent doesn’t respond within 30 seconds, you get an automatic text. If they use SOS, they can call you, or send you a ready-written text from their Messages app. If they choose to share a Care Summary, you also get a daily "everything’s okay" without having to check in. Their day-to-day data stays private unless they decide to share it.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
