@@ -76,7 +76,7 @@
             q: 'How does fall detection work?',
             keys: ['fall', 'falling', 'fell', 'fall detection', 'falls', 'detect fall', 'tumble', 'alway on', 'always on protection'],
             a: 'Turn on Always-on Protection once and it stays on — there is no session to remember to start. SteadiDay watches for hard falls in the background, and if one is detected with no response within 30 seconds, your trusted contacts are texted automatically with your location. It needs a free SteadiDay account to send those texts and iPhone Location set to Always. If either is missing, the app says protection is limited rather than letting you assume you are covered.',
-            link: 'index.html#features',
+            link: 'fall-detection.html',
             linkText: 'See how fall detection works'
         },
         {

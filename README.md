@@ -7,6 +7,7 @@ Marketing and informational site for the [SteadiDay iOS app](https://github.com/
 | Path | Purpose |
 |------|---------|
 | `index.html` | Main landing page |
+| `fall-detection.html` | Fall detection landing page |
 | `preview.html` | App preview page |
 | `blog/` | Blog posts |
 | `assets/` | Images, icons, screenshots |

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17929124014"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17929124014');gtag('config','G-LF8H890XTV');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fall Detection App for iPhone, No Watch Needed | SteadiDay</title>
+    <meta name="description" content="SteadiDay uses your parent's iPhone to watch for hard falls and texts you their location if they don't respond in 30 seconds. Free, with no watch to buy.">
+    <meta name="robots" content="index, follow">
+    <meta name="apple-itunes-app" content="app-id=6758526744">
+    <link rel="canonical" href="https://www.steadiday.com/fall-detection.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.steadiday.com/fall-detection.html">
+    <meta property="og:site_name" content="SteadiDay">
+    <meta property="og:title" content="Free Fall Detection App for iPhone, No Watch Needed">
+    <meta property="og:description" content="SteadiDay uses your parent's iPhone to watch for hard falls and texts you their location if they don't respond in 30 seconds. Free, with no watch to buy.">
+    <meta property="og:image" content="https://www.steadiday.com/assets/og-image.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/icon.jpeg">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can an iPhone detect a fall without an Apple Watch?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not with Apple's own feature, which runs on Apple Watch. iPhone 14 and later have Crash Detection, but that is for severe car crashes. An app such as SteadiDay can use the iPhone's sensors to watch for hard falls, as long as the phone is on the person when they fall."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is fall detection really free in SteadiDay?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Fall detection, the automatic alert text and one trusted contact are on the free plan, with no card to enter. Premium adds unlimited trusted contacts and the wellness tools."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does SteadiDay call 911 after a fall?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don't respond within 30 seconds, SteadiDay texts their trusted contacts, and one of those people needs to call them or call 911."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What if my parent falls and their phone is in another room?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SteadiDay won't detect it. The app relies on the sensors in the iPhone, so the phone has to be on them. If your parent often leaves the phone on a counter or charger, a watch or a wearable alert button is a better choice."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens if it's a false alarm?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your parent taps I'm Okay before the countdown ends and no text is sent. False alarms do happen, because dropping the phone or moving suddenly can look like a fall to its sensors."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do I need the app to get the alerts?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Alerts arrive as ordinary text messages with your parent's name and map links to their location. You don't need an iPhone, the app or an account."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="stylesheet" href="steadiday-shared.css">
+    <link rel="stylesheet" href="steadiday-assistant.css">
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        line-height: 1.7;
+        color: var(--text-body);
+        background: var(--white);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-dark);
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    a {
+        color: var(--color-brand-text);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    a:hover { color: var(--color-brand-hover); }
+
+    .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* ==================== NAV ==================== */
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        height: 64px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .nav-logo img {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+    }
+
+    .nav-logo span {
+        font-family: var(--font-heading);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        font-size: var(--text-sm);
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+        color: var(--text-dark);
+    }
+
+    .nav-cta {
+        background: var(--color-brand-text);
+        color: var(--white) !important;
+        padding: 0.5rem 1.125rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: var(--text-sm) !important;
+        transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+        background: var(--sage-dark);
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+    }
+
+    .mobile-menu-btn svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--text-dark);
+    }
+
+    /* ==================== HERO ==================== */
+    .fd-hero { padding: 4rem 0; }
+    .fd-hero .container { display: grid; grid-template-columns: 1fr 280px; gap: 4rem; align-items: center; max-width: 1000px; }
+    .fd-hero h1 { font-size: var(--text-3xl); margin-bottom: 1rem; }
+    .fd-lead { font-size: var(--text-md); color: var(--text-muted); margin-bottom: 1.5rem; }
+    .fd-phone { border-radius: 24px; overflow: hidden; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12); }
+    .fd-phone img { display: block; width: 100%; }
+    .app-store-badge { display: inline-block; }
+    .app-store-badge img { height: 52px; display: block; }
+    /* What the alert does not do, stated where the promise is made */
+    .fd-note { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.6; margin-top: 1.5rem; padding-left: 0.875rem; border-left: 3px solid var(--border); }
+
+    /* ==================== BODY SECTIONS ==================== */
+    .fd-section { padding: 4rem 0; }
+    .fd-section.alt { background: var(--off-white); }
+    .fd-section .container { max-width: 800px; }
+    .fd-section h2 { font-size: var(--text-xl); margin-bottom: 1rem; }
+    .fd-section p { margin-bottom: 1rem; }
+    .fd-section ol, .fd-section ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+    .fd-section li { margin-bottom: 0.75rem; padding-left: 0.25rem; }
+    .fd-section li::marker { color: var(--color-brand-text); font-weight: 600; }
+    .fd-faq h3 { font-size: var(--text-md); margin: 2rem 0 0.5rem; }
+    .fd-sources { font-size: var(--text-xs); color: var(--text-muted); }
+
+    /* ==================== COMPARISON ==================== */
+    .fd-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.5; margin: 1.5rem 0; background: var(--white); }
+    .fd-table th, .fd-table td { text-align: left; vertical-align: top; padding: 0.875rem; border: 1px solid var(--border); }
+    .fd-table thead th { font-family: var(--font-heading); color: var(--text-dark); background: var(--off-white); }
+    .fd-table tbody th { font-weight: 600; color: var(--text-dark); width: 19%; }
+
+    /* ==================== CTA ==================== */
+    .fd-cta { padding: 4rem 0; text-align: center; background: var(--off-white); }
+    .fd-cta h2 { font-size: var(--text-xl); margin-bottom: 0.5rem; }
+    .fd-cta p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+        padding: 2rem 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .footer-brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+    }
+
+    .footer-brand span {
+        font-family: var(--font-heading);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    .footer-copy {
+        font-size: var(--text-xs);
+        color: var(--text-light);
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .footer-links a {
+        font-size: var(--text-xs);
+        color: var(--text-light);
+    }
+
+    .footer-links a:hover {
+        color: var(--text-dark);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+        .fd-hero { padding: 2.5rem 0; }
+        .fd-hero .container { grid-template-columns: 1fr; gap: 2.5rem; }
+        .fd-hero h1 { font-size: 34px; }
+        .fd-phone { max-width: 240px; margin: 0 auto; }
+        .fd-section, .fd-cta { padding: 3rem 0; }
+
+        /* Each row becomes a block, with the option named beside its value,
+           so nobody has to scroll a table sideways. */
+        .fd-table, .fd-table tbody, .fd-table tr, .fd-table th, .fd-table td { display: block; }
+        .fd-table { border: none; background: none; }
+        .fd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .fd-table tr { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 1rem; padding: 1rem; background: var(--white); }
+        .fd-table th, .fd-table td { border: none; padding: 0.25rem 0; }
+        .fd-table tbody th { width: auto; font-family: var(--font-heading); }
+        .fd-table td::before { content: attr(data-label); display: block; font-size: var(--text-xs); font-weight: 600; color: var(--color-brand-text); }
+
+        .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--white); flex-direction: column; padding: 2rem; gap: 1.5rem; z-index: 999; }
+        .nav-links.active { display: flex; }
+        .mobile-menu-btn { display: block; }
+        .footer-content { flex-direction: column; text-align: center; }
+        .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/icon.jpeg" alt="SteadiDay">
+                <span>SteadiDay</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="blog/index.html">Blog</a>
+                <a href="https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=fall_detection&mt=8" class="nav-cta">Download Free</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="menuIcon">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="fd-hero">
+        <div class="container">
+            <div>
+                <h1>Free fall detection on your parent&rsquo;s iPhone</h1>
+                <p class="fd-lead">SteadiDay watches for hard falls using the phone your parent already carries. If they don&rsquo;t respond within 30 seconds, it texts you where they are. There is no watch to buy and no monthly fee.</p>
+                <a href="https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=fall_detection&mt=8" class="app-store-badge" aria-label="Download SteadiDay on the App Store">
+                        <img src="assets/app-store-badge.svg" alt="Download on the App Store">
+                    </a>
+                <p class="fd-note">SteadiDay texts the people your parent chooses. It is not an emergency service, it does not call 911 by itself, and it can&rsquo;t detect every fall.</p>
+            </div>
+            <div class="fd-phone">
+                <img src="assets/screenshot-07-fall-detection.png" alt="SteadiDay fall alert asking Are you okay, with a countdown, an I&rsquo;m Okay button and a Call 911 Now button" width="1320" height="2868">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHAT HAPPENS ==================== -->
+    <section class="fd-section alt">
+        <div class="container">
+            <h2>What happens after a hard fall</h2>
+            <ol>
+                <li><strong>The phone asks if they&rsquo;re okay.</strong> A full-screen alert starts a 30-second countdown.</li>
+                <li><strong>If they&rsquo;re fine, they tap I&rsquo;m Okay.</strong> The alert closes and nobody is texted.</li>
+                <li><strong>If they need help and can reach the phone,</strong> they can tap Call 911 Now.</li>
+                <li><strong>If they don&rsquo;t respond, SteadiDay texts their trusted contacts.</strong> The text has their name, map links to their location and, when available, a live-location link.</li>
+            </ol>
+            <p>If you get one of these texts, call your parent straight away. If they don&rsquo;t answer, or they&rsquo;re hurt, call 911. If you live in a different area from them, tell the dispatcher their location first.</p>
+        </div>
+    </section>
+
+    <!-- ==================== SETUP ==================== -->
+    <section class="fd-section">
+        <div class="container">
+            <h2>What it needs to work</h2>
+            <p>Set these up together, on your parent&rsquo;s phone. If one of the first three is missing, fall protection is limited or can&rsquo;t text you.</p>
+            <ul>
+                <li><strong>A trusted contact.</strong> The free plan includes one. Premium removes the limit.</li>
+                <li><strong>A free SteadiDay account.</strong> The app uses it to send the automatic texts.</li>
+                <li><strong>iPhone Location set to Always.</strong> This keeps the app watching while the phone is locked or another app is open.</li>
+                <li><strong>Always-on Protection switched on.</strong> You turn it on once, in Safety settings. It starts whenever the app opens, so open SteadiDay again after restarting the phone.</li>
+                <li><strong>An internet connection.</strong> Without one, the alert text can&rsquo;t be sent.</li>
+            </ul>
+            <p>Once it&rsquo;s set up, send yourself a test alert so you both know what the text looks like. While protection is on, the phone sends its approximate location to our server so the live link can work. Nobody gets that link unless your parent shares it or an alert goes out. The <a href="privacy.html#information">privacy policy</a> has the details.</p>
+        </div>
+    </section>
+
+    <!-- ==================== COMPARISON ==================== -->
+    <section class="fd-section alt">
+        <div class="container">
+            <h2>iPhone app, Apple Watch or medical alert system?</h2>
+            <p>We make one of these, so weigh our view accordingly. All three can miss falls. The right one depends on what your parent will keep on them and who should be told.</p>
+            <table class="fd-table" role="table">
+                <thead role="rowgroup">
+                    <tr role="row"><td role="cell"></td><th scope="col" role="columnheader">SteadiDay on iPhone</th><th scope="col" role="columnheader">Apple Watch</th><th scope="col" role="columnheader">Medical alert system</th></tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th scope="row" role="rowheader">What they wear or carry</th>
+                        <td role="cell" data-label="SteadiDay on iPhone">The iPhone they already have</td>
+                        <td role="cell" data-label="Apple Watch">A watch, charged regularly</td>
+                        <td role="cell" data-label="Medical alert system">A pendant or wristband</td>
+                    </tr>
+                    <tr role="row">
+                        <th scope="row" role="rowheader">Who is contacted</th>
+                        <td role="cell" data-label="SteadiDay on iPhone">Trusted contacts, by text</td>
+                        <td role="cell" data-label="Apple Watch">Emergency services by call, then emergency contacts by message</td>
+                        <td role="cell" data-label="Medical alert system">A staffed 24/7 monitoring center, which can send help</td>
+                    </tr>
+                    <tr role="row">
+                        <th scope="row" role="rowheader">Monthly cost</th>
+                        <td role="cell" data-label="SteadiDay on iPhone">Free</td>
+                        <td role="cell" data-label="Apple Watch">No monitoring fee, but you buy the watch</td>
+                        <td role="cell" data-label="Medical alert system">About $20 to $60, often plus $5 to $11 for fall detection</td>
+                    </tr>
+                    <tr role="row">
+                        <th scope="row" role="rowheader">Main weakness</th>
+                        <td role="cell" data-label="SteadiDay on iPhone">Only works if the phone is on them, and someone has to see the text</td>
+                        <td role="cell" data-label="Apple Watch">Has to be worn and charged</td>
+                        <td role="cell" data-label="Medical alert system">Ongoing cost, and it has to be worn</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Choose a medical alert system</strong> if your parent lives alone, has fallen before, or has nobody who can answer a text quickly. <strong>Choose an Apple Watch</strong> if they will wear and charge it and you want emergency services called automatically. <strong>Choose SteadiDay</strong> if they keep their iPhone on them, won&rsquo;t wear a device, and have someone who will see the text.</p>
+            <p class="fd-sources">Sources: Apple on <a href="https://support.apple.com/guide/watch/apd34c409704">Fall Detection</a>, NCOA on <a href="https://www.ncoa.org/product-resources/medical-alert-systems/medical-alert-systems-cost/">medical alert costs</a> and AARP on <a href="https://www.aarp.org/caregiving/home-care/best-medical-alert-systems-with-fall-detection/">systems with fall detection</a>. Checked December 24, 2026.</p>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="fd-section fd-faq">
+        <div class="container">
+            <h2>Questions</h2>
+            <h3>Can an iPhone detect a fall without an Apple Watch?</h3>
+            <p>Not with Apple&rsquo;s own feature, which runs on Apple Watch. iPhone 14 and later have Crash Detection, but that is for severe car crashes. An app such as SteadiDay can use the iPhone&rsquo;s sensors to watch for hard falls, as long as the phone is on the person when they fall.</p>
+            <h3>Is fall detection really free in SteadiDay?</h3>
+            <p>Yes. Fall detection, the automatic alert text and one trusted contact are on the free plan, with no card to enter. Premium adds unlimited trusted contacts and the wellness tools.</p>
+            <h3>Does SteadiDay call 911 after a fall?</h3>
+            <p>Not by itself. The fall alert shows a Call 911 Now button your parent can press. If they don&rsquo;t respond within 30 seconds, SteadiDay texts their trusted contacts, and one of those people needs to call them or call 911.</p>
+            <h3>What if my parent falls and their phone is in another room?</h3>
+            <p>SteadiDay won&rsquo;t detect it. The app relies on the sensors in the iPhone, so the phone has to be on them. If your parent often leaves the phone on a counter or charger, a watch or a wearable alert button is a better choice.</p>
+            <h3>What happens if it&rsquo;s a false alarm?</h3>
+            <p>Your parent taps I&rsquo;m Okay before the countdown ends and no text is sent. False alarms do happen, because dropping the phone or moving suddenly can look like a fall to its sensors.</p>
+            <h3>Do I need the app to get the alerts?</h3>
+            <p>No. Alerts arrive as ordinary text messages with your parent&rsquo;s name and map links to their location. You don&rsquo;t need an iPhone, the app or an account.</p>
+            <h3>How can we lower the risk of a fall?</h3>
+            <p>More than one in four older adults falls each year, and fewer than half tell their doctor, <a href="https://www.cdc.gov/falls/data-research/facts-stats/index.html">according to the CDC</a>. Ask your parent if they have fallen, and raise it at their next appointment. Our <a href="blog/2026-09-03-5-balance-lessons-that-could.html">guide to balance exercises</a> covers what helps at home.</p>
+        </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="fd-cta">
+        <div class="container">
+            <h2>Set it up on your next visit</h2>
+            <p>It takes about five minutes, and there&rsquo;s no card to enter. <a href="pricing.html">See what&rsquo;s free</a>.</p>
+            <a href="https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=fall_detection&mt=8" class="app-store-badge" aria-label="Download SteadiDay on the App Store">
+                        <img src="assets/app-store-badge.svg" alt="Download on the App Store">
+                    </a>
+        </div>
+    </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html" class="footer-brand">
+                    <img src="assets/icon.jpeg" alt="SteadiDay">
+                    <span>SteadiDay</span>
+                </a>
+                <p class="footer-copy">
+                    &copy; 2026 SCM Solutions LLC. SteadiDay&trade; is a trademark of SCM Solutions LLC. Built in Virginia, USA.
+                </p>
+                <div class="footer-links">
+                    <a href="security.html">Security</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="liability.html">Liability</a>
+                    <a href="data-retention.html">Data</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        var navLinks = document.getElementById('navLinks');
+        var navOverlay = document.getElementById('navOverlay');
+        var menuIcon = document.getElementById('menuIcon');
+
+        function toggleMenu() {
+            var isOpen = navLinks.classList.contains('active');
+            if (isOpen) {
+                navLinks.classList.remove('active');
+                navOverlay.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+            } else {
+                navLinks.classList.add('active');
+                navOverlay.classList.add('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+
+        navLinks.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (navLinks.classList.contains('active')) toggleMenu();
+            });
+        });
+    </script>
+<!-- Google Ads: App Store click conversion tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Track clicks on all App Store links as conversions
+    var links = document.querySelectorAll('a[href*="apps.apple.com"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function() {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-17929124014/gDbcCLbkio4cEK7xouVC',
+            'event_callback': function() {
+              // Allow the link to proceed after tracking
+            }
+          });
+        }
+      });
+    }
+  });
+</script>
+<script src="steadiday-assistant.js" defer></script>
+</body>
+</html>
