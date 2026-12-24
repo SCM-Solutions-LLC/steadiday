@@ -38,6 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANONICAL = ROOT / "pricing.html"
 SUMMARY = ROOT / "index.html"
 ASSISTANT = ROOT / "steadiday-assistant.js"
+GENERATOR = ROOT / "scripts" / "generate_blog.py"
 
 PRICE_RE = re.compile(r"\$\d[\d,]*(?:\.\d{2})?")
 # The headline figure on a plan card, and the one the monthly/annual toggle
@@ -216,6 +217,43 @@ def field(entry_body, name):
     return m.group(1) if m else ""
 
 
+# While the App Store version has no paid plan, pricing.html carries one card,
+# Free, and nothing on the site may sell a plan or a feature people cannot
+# download. Adding the Premium card back to pricing.html switches this off and
+# the full price, cap and Premium-only checks back on.
+UNRELEASED_RE = re.compile(
+    r"steadiday(?:'s|&rsquo;s|\u2019s)?\s+premium|premium\s+(?:adds|removes|plan\b)|"
+    r"always-on\s+(?:protection|fall)|share\s+activity|steady\s+moves|simple\s+mode|"
+    r"\$(?:3\.99|29\.99|99\.99)", re.I)
+
+
+def check_free_only():
+    problems = []
+    pages = [CANONICAL, SUMMARY, ROOT / "fall-detection.html", GENERATOR]
+    pages += sorted((ROOT / "blog").glob("*.html"))
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        if path == GENERATOR:
+            text = "\n".join(l for l in text.splitlines()
+                             if not l.lstrip().startswith("#"))
+        for hit in sorted({m.group(0) for m in UNRELEASED_RE.finditer(text)}):
+            problems.append(f'{path.relative_to(ROOT)} mentions "{hit}"')
+    entries = kb_entries(ASSISTANT.read_text(encoding="utf-8"))
+    if not entries:
+        problems.append(f"no knowledge base entries found in {ASSISTANT.name}")
+    for entry in entries:
+        for hit in UNRELEASED_RE.findall(entry["q"] + " " + entry["a"]):
+            problems.append(f'the assistant answer "{entry["q"]}" mentions "{hit}"')
+    if problems:
+        print("FAILED: pricing.html offers no paid plan, but the site still sells one\n"
+              "or describes a feature that is not in the App Store version:")
+        for p in problems:
+            print("  - " + p)
+        return 1
+    print(f"PASSED: free-only site; {len(pages)} files and {len(entries)} assistant answers checked")
+    return 0
+
+
 def main():
     if not CANONICAL.exists() or not SUMMARY.exists():
         print("FAILED: pricing.html or index.html missing")
@@ -233,6 +271,9 @@ def main():
         print("FAILED: index.html has no .pricing-summary section.\n"
               "  Either restore it or delete this check.")
         return 1
+
+    if re.findall(r'<div class="card-tier">([^<]+)', canonical_body) == ["Free"]:
+        return check_free_only()
 
     problems = []
 

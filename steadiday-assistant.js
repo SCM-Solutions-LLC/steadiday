@@ -25,43 +25,29 @@
     var KB = [
         {
             q: 'How much does SteadiDay cost?',
-            keys: ['cost', 'price', 'pricing', 'how much', 'expensive', 'fee', 'charge', 'money', 'pay', 'dollar', 'plan', 'subscription', 'free'],
-            a: 'The safety essentials are free forever, with no card to enter: Emergency SOS, fall detection, medication reminders (up to 5), task reminders (up to 7), daily check-ins and one trusted contact. Premium is $3.99 a month or $29.99 a year, and there is a $99.99 one-time Lifetime option.',
+            keys: ['premium', 'paid', 'upgrade', 'lifetime', 'one time', 'cancel', 'refund', 'manage subscription', 'cost', 'price', 'pricing', 'how much', 'expensive', 'fee', 'charge', 'money', 'pay', 'dollar', 'plan', 'subscription', 'free'],
+            a: 'SteadiDay is free. Every feature in the current version is included, with no card to enter, no subscription and no in-app purchases.',
             link: 'pricing.html',
-            linkText: 'Compare all three plans'
+            linkText: 'See what is included'
         },
         {
-            q: 'What do I get with Premium?',
-            keys: ['premium', 'paid', 'upgrade', 'unlimited', 'full version', 'whats included', 'features included'],
-            a: 'Premium adds unlimited medications and trusted contacts, Share Activity (a private caregiver page), Apple Health sync, Steady Moves exercises, food and water tracking, calendar sync, Mind Breaks, the helpful tools (magnifier, flashlight, notes, Find My Car), backup and restore, ready-made task ideas, and home screen customisation.',
-            link: 'pricing.html',
-            linkText: 'See the full feature comparison'
-        },
-        {
-            q: 'Is there a one-time payment option?',
-            keys: ['lifetime', 'one time', 'onetime', 'forever', 'single payment', 'buy once', 'no subscription', '99'],
-            a: 'Yes. Lifetime is $99.99 paid once and includes every Premium feature plus all future updates, with no monthly or annual fees.',
-            link: 'pricing.html',
-            linkText: 'See the Lifetime plan'
-        },
-        {
-            q: 'What are the limits on the free plan?',
+            q: 'Is there a limit on medications or contacts?',
             keys: ['free plan', 'free limit', 'free tier', 'how many medication', 'how many reminder', 'limit', 'cap', 'maximum'],
-            a: 'The free plan covers up to 5 medications, 7 task reminders and 1 trusted contact — enough for most daily routines. Emergency SOS, fall detection, daily check-ins and both Simple and Standard Mode are free with no limit. Premium removes the medication, reminder and contact caps.',
+            a: 'There are none to plan around. You can add as many medications, reminders and trusted contacts as you need.',
             link: 'pricing.html',
-            linkText: 'See what each plan includes'
+            linkText: 'See what is included'
         },
         {
             q: 'Why are the safety features free?',
             keys: ['why free', 'free forever', 'catch', 'really free', 'how is it free', 'make money'],
-            a: 'Everyone deserves access to emergency safety tools regardless of budget, so the SOS button, fall detection, medication reminders and daily check-ins will always be free. Premium features like unlimited medications, Share Activity and health tracking fund ongoing development.',
+            a: 'Everyone deserves access to emergency safety tools regardless of budget. The SOS button, fall detection, medication reminders and daily check-ins will stay free, and so is every other feature in the current version.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
         {
             q: 'Does my parent need to create an account?',
             keys: ['account', 'sign up', 'signup', 'register', 'login', 'log in', 'sign in', 'email required'],
-            a: 'Not to use the app. They can add medicines, set reminders, use Simple Mode, and use SOS to call 911 or text a trusted contact without signing up. A free account switches on the features that reach other people: the automatic text sent after a detected fall, the live-location link, and Share Activity. SOS texts don’t need an account, because your parent sends them from their own Messages app. The account costs nothing, takes about a minute, and is how we confirm an alert is coming from a real phone and not a stranger.',
+            a: 'No. They enter a first name and pick a 4-digit PIN, and that stays on their phone. There is no email address or password to set up.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
@@ -74,8 +60,8 @@
         },
         {
             q: 'How does fall detection work?',
-            keys: ['fall', 'falling', 'fell', 'fall detection', 'falls', 'detect fall', 'tumble', 'alway on', 'always on protection'],
-            a: 'Turn on Always-on Protection once and it stays on — there is no session to remember to start. SteadiDay watches for hard falls in the background, and if one is detected with no response within 30 seconds, your trusted contacts are texted automatically with your location. It needs a free SteadiDay account to send those texts and iPhone Location set to Always. If either is missing, the app says protection is limited rather than letting you assume you are covered.',
+            keys: ['safety session', 'fall', 'falling', 'fell', 'fall detection', 'falls', 'detect fall', 'tumble', 'alway on', 'always on protection'],
+            a: 'Tap Start Safety Session on the home screen and keep SteadiDay open. It watches for hard falls until the session ends, so your parent has to start a new one each time. If it detects a fall, a 30-second countdown starts. If nobody responds, the app tries to text their trusted contacts with their location. It can miss falls, and it is not a substitute for a medical alert service.',
             link: 'fall-detection.html',
             linkText: 'See how fall detection works'
         },
@@ -89,56 +75,42 @@
         {
             q: 'How do medication reminders work?',
             keys: ['medication', 'medicine', 'meds', 'pill', 'prescription', 'dose', 'reminder', 'remind', 'scan label', 'adherence'],
-            a: 'Add medications by scanning the label or typing the name, set reminder times, and get gentle notifications. You can track adherence over time and share it with a caregiver through Share Activity. Free covers up to 5 medications and 7 reminders; Premium removes both limits.',
+            a: 'Add medications by scanning the pill bottle or typing the name, set reminder times, and get gentle notifications. Each dose they check off is recorded. There is no missed-dose alert to family.',
             link: 'index.html#features',
             linkText: 'See medication reminders'
         },
         {
-            q: 'What is Share Activity?',
+            q: 'What is a Care Summary?',
             keys: ['share activity', 'family link', 'caregiver', 'care summary', 'share', 'sharing', 'adult child', 'son', 'daughter', 'check on', 'monitor parent', 'can i see', 'keep an eye', 'see my mom', 'see my dad', 'see my parent', 'see their medication', 'remotely', 'from my phone'],
-            a: 'Share Activity sends a caregiver a private Care Summary link: the week’s medication streak, today’s medicines and reminders, the daily check-in and step count at a glance. There is no app to install and no account to set up on the caregiver’s side — it is a simple, private web link that can be turned off at any time. Share Activity is a Premium feature.',
+            a: 'A Care Summary is a message your parent sends you from the app. It lists that day’s check-in, medicines and tasks, and they choose what to include. You do not need the app to read it. It is not a live view, so you only see what they send.',
             link: 'index.html#features',
-            linkText: 'See how Share Activity works'
+            linkText: 'See what is in the app'
         },
         {
             q: 'What can I see as a trusted contact?',
             keys: ['trusted contact', 'contact', 'alert', 'notified', 'text message', 'who gets told', 'emergency contact'],
-            a: 'If a fall is detected and your parent doesn’t respond within 30 seconds, you get an automatic text. If they use SOS, they can call you, or send you a ready-written text from their Messages app. If they choose to share a Care Summary, you also get a daily "everything’s okay" without having to check in. Their day-to-day data stays private unless they decide to share it.',
+            a: 'If a fall is detected during a Safety Session and your parent doesn’t respond within 30 seconds, the app tries to text you their location. If they use SOS, they can call you, or send you a ready-written text from their Messages app. They can also send you a Care Summary, which is a message listing the day’s check-in, medicines and tasks. Nothing else is shared with you.',
             link: 'index.html#faq',
             linkText: 'Read the FAQ'
         },
         {
-            q: 'What is Simple Mode?',
-            keys: ['simple mode', 'simple', 'easy mode', 'large button', 'big button', 'standard mode', 'home screen', 'not tech savvy', 'confusing', 'hard to use'],
-            a: 'Simple Mode gives a clean, uncluttered home screen with large buttons for SOS, today’s medicines and reminders, a plain-language line on whether fall protection is on, one tap to call a trusted contact and one to check in. Everything else sits in a simple More menu. Standard Mode instead uses bottom tabs for Home, Reminders, Meds, Health and More. You can switch between them any time in Settings.',
-            link: 'index.html#modes',
-            linkText: 'Compare the two modes'
-        },
-        {
             q: 'What if my parent is not good with technology?',
-            keys: ['tech savvy', 'technology', 'difficult', 'complicated', 'learn', 'elderly', 'senior', 'old', 'eyesight', 'help them set up'],
-            a: 'That is exactly who SteadiDay is built for. Large buttons, clear text and simple navigation mean there is almost nothing to learn — and you can set the whole thing up for them in about five minutes.',
+            keys: ['simple mode', 'easy mode', 'large button', 'big button', 'confusing', 'hard to use', 'tech savvy', 'technology', 'difficult', 'complicated', 'learn', 'elderly', 'senior', 'old', 'eyesight', 'help them set up'],
+            a: 'SteadiDay uses large buttons and large text, and the SOS button is on the home screen. You can set the whole thing up for them in about five minutes. The one habit to practice together is starting a Safety Session, because fall detection is off until they do.',
             link: 'index.html#how-it-works',
             linkText: 'See the four setup steps'
         },
         {
-            q: 'What are Steady Moves?',
-            keys: ['steady moves', 'exercise', 'balance', 'strength', 'workout', 'steadi', 'cdc', 'chair'],
-            a: 'Steady Moves are guided daily balance and strength exercises based on CDC STEADI protocols — gentle chair-based routines with voice guidance and large, clear instructions, just a few minutes a day to help prevent falls. It is a Premium feature.',
-            link: 'index.html#features',
-            linkText: 'See Steady Moves'
-        },
-        {
             q: 'Does it work with Apple Health?',
             keys: ['apple health', 'healthkit', 'health app', 'steps', 'heart rate', 'sleep', 'sync health'],
-            a: 'Yes, with Premium. The health dashboard syncs steps, heart rate, sleep and more from Apple Health. Apple Health data always stays on the device — it is never uploaded.',
+            a: 'Yes. The Health tab shows today’s steps, heart rate, sleep, exercise and weight from Apple Health. Apple Health data stays on the device.',
             link: 'index.html#features',
             linkText: 'See the health dashboard'
         },
         {
             q: 'Is my parent’s information private?',
             keys: ['privacy', 'private', 'data', 'secure', 'security', 'who can see', 'sell data', 'tracking', 'confidential', 'gdpr', 'hipaa'],
-            a: 'Their data is private and secure — stored on their iPhone and protected by its built-in security. If they sign in, some data syncs securely to enable backup and caregiver sharing; Apple Health data always stays on their device. Day-to-day data is never shared with a caregiver unless they choose to share it.',
+            a: 'Their data is stored on their iPhone and protected by its built-in security. It is shared only when they send it, such as an SOS text or a Care Summary, or when a fall alert goes out. Apple Health data stays on their device.',
             link: 'privacy.html',
             linkText: 'Read the privacy policy'
         },
@@ -159,14 +131,14 @@
         {
             q: 'How long does setup take?',
             keys: ['setup', 'set up', 'install', 'get started', 'how long', 'steps', 'begin', 'first time'],
-            a: 'About five minutes, in four steps: download the app and pick Simple or Standard Mode; add the people who should be told if something happens and create the free account so SteadiDay can text them; scan a medication label or type the name and choose reminder times; then turn on Always-on Protection and leave it on. No card, nothing to configure.',
+            a: 'About five minutes, in four steps: download the app and pick a PIN; add the people who should be told if something happens; scan a pill bottle or type the name and choose reminder times; then practice starting a Safety Session, which turns on fall detection while it runs.',
             link: 'index.html#how-it-works',
             linkText: 'See the four steps'
         },
         {
             q: 'Where do I download SteadiDay?',
             keys: ['download', 'app store', 'get the app', 'install', 'iphone', 'ios', 'link to app'],
-            a: 'SteadiDay is free on the App Store for iPhone. Premium can be added later from inside the app — you do not need to decide at download.',
+            a: 'SteadiDay is free on the App Store for iPhone. There is nothing to buy inside the app.',
             link: 'https://apps.apple.com/app/apple-store/id6758526744?pt=128322452&ct=assistant&mt=8',
             linkText: 'Get SteadiDay on the App Store'
         },
@@ -178,25 +150,18 @@
             linkText: 'See what SteadiDay does'
         },
         {
-            q: 'How do I cancel or manage Premium?',
-            keys: ['cancel', 'refund', 'unsubscribe', 'stop paying', 'manage subscription', 'billing', 'renew'],
-            a: 'Premium is billed through your Apple ID, so it is managed where every iPhone subscription is: Settings → your name → Subscriptions. Cancelling there stops future renewals and the safety essentials keep working for free. Refunds are handled by Apple; the terms of service cover the rest.',
-            link: 'terms.html',
-            linkText: 'Read the terms of service'
-        },
-        {
             q: 'What are daily check-ins?',
             keys: ['check in', 'checkin', 'daily check', 'im okay', 'okay button', 'wellness check'],
-            a: 'A daily check-in is one tap to say the day is going fine. It is free, it shows up on the Simple Mode home screen, and if a Care Summary is shared the caregiver sees it — so they get an "everything’s okay" without having to phone and ask.',
+            a: 'A daily check-in is a question on the home screen asking how your parent is feeling. One tap answers it. It stays on their phone unless they include it in a Care Summary they send you.',
             link: 'index.html#features',
             linkText: 'See the features'
         },
         {
             q: 'What else is in the app?',
             keys: ['tools', 'magnifier', 'flashlight', 'notes', 'find my car', 'mind break', 'brain game', 'puzzle', 'food', 'water', 'calendar', 'backup', 'restore', 'what else'],
-            a: 'Premium adds food and water tracking, Mind Breaks (brain games, word puzzles and calming activities), calendar sync with Apple Reminders, Apple Calendar or Google Calendar, backup and restore so reminders and medicines come back on a new phone, ready-made task ideas, and the helpful tools: magnifier, flashlight, notes and Find My Car.',
+            a: 'Food and water tracking, Mind Breaks (brain games, word puzzles and calming activities), sync with Apple Calendar and Apple Reminders, ready-made task ideas, doctors’ contact details, and the helpful tools: magnifier, flashlight, notes and Find My Car. All of it is free.',
             link: 'pricing.html',
-            linkText: 'See every feature by plan'
+            linkText: 'See what is included'
         },
         {
             q: 'Who makes SteadiDay?',
@@ -503,7 +468,7 @@
             announce('This assistant answers questions about the app only. Health questions are better for a doctor.');
         } else {
             body.appendChild(noticeCard('No answer for that one', [
-                'Nothing in here matched that. Try asking about pricing, the free plan, Emergency SOS, fall detection, medication reminders, Share Activity, Simple Mode, privacy or setup — or email ',
+                'Nothing in here matched that. Try asking about pricing, Emergency SOS, fall detection, medication reminders, the Care Summary, privacy or setup — or email ',
                 { href: 'mailto:' + SUPPORT, text: SUPPORT },
                 ' and a real person will reply.'
             ]));

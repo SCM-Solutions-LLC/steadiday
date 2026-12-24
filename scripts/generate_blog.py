@@ -857,10 +857,12 @@ CATEGORY_VIDEOS = {
     "Preventive Care": [{"id":"QB1kk0p_E0I","title":"Health Screenings Guide","channel":"Cleveland Clinic"},{"id":"3PycZtfns_U","title":"Preventive Wellness","channel":"Mayo Clinic"},{"id":"TLWGn5HD_0I","title":"Health Checklist","channel":"AARP"}],
 }
 
-# Features the prompt may describe as free. Keep in step with the Free card
-# on pricing.html: everything else there is Premium, and a post that calls
-# a Premium feature free is a pricing error nobody will catch by eye.
-STEADIDAY_FEATURES = {"free": ["Emergency SOS button","Fall Detection","Medication reminders","Daily check-ins","Simple Mode"]}
+# Features the prompt may mention. They must exist in the version that is on
+# the App Store today (1.2.19), where everything is free. Fall detection is left
+# out on purpose: there it runs only during a Safety Session, and a one-line
+# mention cannot say that. When 1.4.0 ships, restore this from the Free card on
+# pricing.html.
+STEADIDAY_FEATURES = {"free": ["Emergency SOS button","Medication reminders","Daily check-ins","Task reminders"]}
 
 _RELATED_CATEGORIES = {
     "Mental Wellness": ["Wellness","Sleep","Brain Health","Relationships"],
@@ -1509,7 +1511,7 @@ SEO REQUIREMENTS:
 
 CONTENT REQUIREMENTS:
 1. 1000-1500 words, 6-7 sections with <h2> tags
-2. Mention SteadiDay's {feature} feature once, where it helps the reader (it is on the free plan)
+2. Mention SteadiDay's {feature} feature once, where it helps the reader (the app is free; do not mention plans, prices or Premium)
 3. Include at least 2 specific statistics with their sources
 4. Advice must be DISTINCT from existing posts
 5. END the article with a section titled "Common Questions" using exactly this format:
@@ -1671,7 +1673,7 @@ def get_html_template():
     <article class="article-container"><div class="article-content">
         {content}
         {sources_block}
-        <div class="cta-box"><h3>SteadiDay for iPhone</h3><p>Emergency SOS, fall detection and medication reminders are free, with no card to enter. Premium adds <a href="medication-tracker-app-for-caregivers.html">Share Activity for caregivers</a>, Apple Health and the wellness tools.</p><a href="{app_store_url}" class="cta-button">Download on the App Store</a></div>
+        <div class="cta-box"><h3>SteadiDay for iPhone</h3><p>Medication reminders, Emergency SOS, Apple Health and a <a href="medication-tracker-app-for-caregivers.html">Care Summary to share with family</a>. Free, with no card to enter.</p><a href="{app_store_url}" class="cta-button">Download on the App Store</a></div>
     </div></article>
     {related_posts_block}
     <div class="back-to-blog"><a href="index.html">&larr; See all blog posts</a></div>
