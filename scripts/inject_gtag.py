@@ -74,6 +74,10 @@ GTAG_MARKER = f"googletagmanager.com/gtag/js?id={GTAG_ID}"
 # adding ours as well would fire the conversion twice per click
 CONVERSION_MARKERS = ("App Store click conversion tracking", "GTAG_CONVERSION_INJECTED")
 
+# Pages carrying this marker get no Google tags: links to them hold sign-in
+# tokens, which gtag would send to Google as part of the page URL.
+NO_ANALYTICS_MARKER = "<!-- no-analytics"
+
 # --- File discovery ---
 
 SKIP_DIRS = {'.git', 'node_modules', '.github', '__pycache__'}
@@ -94,6 +98,9 @@ def inject_into_file(filepath):
     """Inject gtag and conversion snippets into a single HTML file."""
     with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
         content = f.read()
+
+    if NO_ANALYTICS_MARKER in content:
+        return False
 
     modified = False
 
@@ -160,7 +167,7 @@ def main():
             print(f"  Injected: {rel}")
             injected += 1
         else:
-            print(f"  Skipped (already has tags): {rel}")
+            print(f"  Skipped (already has tags, or opted out): {rel}")
             skipped += 1
 
     print(f"\nDone! {injected} files updated, {skipped} already had tags.")

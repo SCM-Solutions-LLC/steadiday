@@ -37,6 +37,7 @@ PILLAR_POSTS = [
 # Search Console report it as an error.
 EXCLUDED_PAGES = {
     "404.html",
+    "account-link.html",  # only reached from account emails; noindex
     "preview.html",  # removed; kept here so a stray copy is never re-listed
 }
 
