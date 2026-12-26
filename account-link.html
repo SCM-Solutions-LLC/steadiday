@@ -29,12 +29,15 @@
     .help { font-size: 1.1rem; }
     a { color: #2B654E; }
     a:focus-visible { outline: 3px solid #111827; outline-offset: 3px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 1rem; border-radius: 8px; background: #FFFFFF; }
+    .skip-link:focus { top: 1rem; }
     [hidden] { display: none; }
 </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header><img src="assets/icon.jpeg" alt=""><span>SteadiDay</span></header>
-    <main>
+    <main id="main">
         <h1 id="title">Go back to SteadiDay</h1>
         <p id="message">Open the SteadiDay app on your phone and sign in.</p>
         <a id="open" class="button" href="steadiday://auth/callback" hidden>Open SteadiDay</a>
