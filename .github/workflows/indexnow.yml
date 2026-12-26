@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - main  # Change this to 'master' if your branch name is different
-  # Started by Site Checks after it auto-merges a blog draft.
+  # Manual recovery if a post-publish search ping needs to be retried.
   workflow_dispatch:
 
 env:
