@@ -16,6 +16,7 @@ on:
       - '**.css'
       - 'scripts/**'
       - '.github/workflows/site-checks.yml'
+      - '.github/workflows/generate-blog-draft.yml'
   push:
     branches: [main]
     paths:
@@ -38,9 +39,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Generated blog posts are intentionally review-only. Structural guard:
+      # these workflows must not regain automated merge or newsletter-send paths.
+      - name: Blog publishing requires human review
+        run: python3 scripts/check_blog_review_gate.py
+
       # Fast, dependency-free. Run both even if the first fails, so one report
       # shows everything that needs fixing.
       - name: Homepage and assistant prices and caps match pricing.html
+        if: ${{ !cancelled() }}
         run: python3 scripts/check_pricing_sync.py
 
       - name: Blog posts match the generator template
@@ -85,34 +92,3 @@ jobs:
           BASE_URL: http://localhost:8899
         run: node scripts/audit_a11y.mjs
 
-  automerge-blog-draft:
-    name: Auto-merge blog draft
-    # Generated blog drafts merge themselves once every check above passes
-    # (Saawan's call, Dec 8 2026; drafts were sitting unmerged for days).
-    # The generator starts this workflow on blog-draft/* by workflow_dispatch.
-    needs: [content-checks, accessibility]
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'blog-draft/')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      BRANCH: ${{ github.ref_name }}
-      CHECKED_SHA: ${{ github.sha }}
-    steps:
-      - name: Merge the draft's pull request
-        run: |
-          PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
-          if [ -z "$PR" ]; then echo "No open pull request for $BRANCH; nothing to merge."; exit 0; fi
-          # sha= makes GitHub refuse the merge if the branch moved after these checks ran.
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge -f sha="$CHECKED_SHA" \
-            || { echo "::error::Could not merge #$PR (conflict, or the branch changed). Merge it by hand."; exit 1; }
-      - name: Start the post-merge jobs
-        # A merge made with GITHUB_TOKEN does not fire push workflows, so start
-        # them directly. GitHub Pages still deploys on its own.
-        run: |
-          for w in update-sitemap-and-index.yml inject-gtag.yml indexnow.yml; do
-            gh workflow run "$w" --ref main || echo "::warning::Could not start $w; run it from the Actions tab."
-          done
