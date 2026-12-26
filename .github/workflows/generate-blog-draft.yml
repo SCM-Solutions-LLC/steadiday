@@ -19,7 +19,8 @@ on:
         type: boolean
         default: false
 # Drafts go to a branch and a pull request, never straight to main. Site
-# Checks merges the pull request itself once every check passes.
+# Checks validates the branch but cannot merge it. The owner must review the
+# article, mark its draft PR ready, then merge it manually after checks pass.
 #   contents: write       push the draft branch
 #   pull-requests: write  open the pull request
 #   actions: write        start Site Checks on the draft branch (see below)
@@ -112,20 +113,22 @@ jobs:
           echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
 
           {
-            echo "Draft written by the scheduled blog generator. It merges itself and goes live once Site Checks pass; close this pull request first to stop it."
+            echo "Draft written by the scheduled blog generator. **Human review required:** this draft does not merge itself. After review, mark it ready and manually merge only if Site Checks pass."
             echo
             echo "**Preview the draft:** $PREVIEW"
             echo
-            echo "If you review it, check:"
+            echo "Before publishing, check:"
             echo "- every number, date and study against the linked source"
+            echo "- medication guidance, contraindications and emergency warning signs against authoritative sources (such as FDA, NIH or CDC); do not advise waiting for urgent care"
+            echo "- that the visible FAQs and FAQ structured data agree with the reviewed article"
             echo "- that no claim says a Premium feature is free"
             echo "- the date in the post, if this sat for a few days"
             echo
             echo "After merge it goes live at \`https://www.steadiday.com/blog/$BLOG_FILENAME\`. That address shows a 404 until then. The sitemap and search pings run on merge."
-            echo "A Buttondown email draft was also created. Send it only after the post is live."
+            echo "If newsletter drafting is configured, a Buttondown draft may also exist. Review its wording and send it manually only after the corrected post is live."
           } > "$RUNNER_TEMP/pr-body.md"
 
-          if ! PR_URL=$(gh pr create --base main --head "$BRANCH" \
+          if ! PR_URL=$(gh pr create --draft --base main --head "$BRANCH" \
               --title "Blog draft: $BLOG_TITLE" --body-file "$RUNNER_TEMP/pr-body.md"); then
             echo "::error::Could not open the pull request. If the message above says GitHub Actions is not permitted to create pull requests, turn on Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests'. The draft is on $BRANCH: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
             exit 1
@@ -146,13 +149,14 @@ jobs:
           server_port: 465
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: "📝 SteadiDay blog post going live: ${{ env.BLOG_TITLE }}"
+          subject: "📝 SteadiDay blog draft requires review: ${{ env.BLOG_TITLE }}"
           to: mehta.saawan@gmail.com
           from: SteadiDay Blog Bot <${{ secrets.EMAIL_USERNAME }}>
           body: |
-            A new blog post was drafted. It merges itself and goes live once
-            Site Checks pass, usually within a few minutes. To stop it, close
-            the pull request before then.
+            A new blog post is ready for human review. It will not publish
+            automatically. Review the article against its sources, including
+            medication and emergency guidance; mark the PR ready for review
+            and manually merge it only after Site Checks pass.
 
             Title: ${{ env.BLOG_TITLE }}
             Date: ${{ env.BLOG_DATE }}
@@ -163,8 +167,9 @@ jobs:
             https://www.steadiday.com/blog/${{ env.BLOG_FILENAME }}
             (that address shows a 404 until then)
 
-            A Buttondown email draft has been created for this post.
-            Send it only after the post is live: https://buttondown.com/emails
+            If newsletter drafting is configured, review the Buttondown draft
+            for the same safety and accuracy issues. Send it manually only after
+            the corrected post is live: https://buttondown.com/emails
 
             ---
             This is an automated notification from your SteadiDay blog workflow.
