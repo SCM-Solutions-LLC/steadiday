@@ -143,7 +143,7 @@
     <main id="main">
         <div class="page-header">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: November 18, 2026</p>
+            <p class="last-updated">Last Updated: December 27, 2026</p>
         </div>
 
         <div class="toc">
@@ -234,30 +234,48 @@
                 the app returns to the foreground, without asking again.</li>
                 <li><strong>What happens automatically</strong> &mdash; When protection starts, SteadiDay registers the
                 session with our server and the server issues a unique, unguessable live-location link.
-                While the session runs, your approximate GPS coordinates are transmitted to our server so
+                While the session runs, your GPS coordinates are transmitted to our server so
                 that link can show a current position if it is ever needed.</li>
                 <li><strong>Nobody receives the link automatically</strong> &mdash; Creating the link is not the same as
                 sharing it. The link is sent to another person only when you tap Share to send it yourself,
                 or when a fall alert or Emergency SOS text goes out to your trusted contacts. Until then it
                 exists only on your phone and our server.</li>
                 <li><strong>Who can see your location</strong> &mdash; Only someone holding the link. It is not listed,
-                indexed, or searchable, and it stops working when the session ends.</li>
-                <li><strong>What is shared</strong> &mdash; Your approximate GPS coordinates, displayed on a map. No
-                other personal data appears on the shared page.</li>
-                <li><strong>Data retention</strong> &mdash; The server keeps only the most recent coordinates, so the
-                link can work. Ended sessions are deleted after approximately 24 hours. Sessions left active
-                expire after seven days and are deleted by the next cleanup cycle.</li>
+                indexed, or searchable. A link you share yourself works for seven days from when it was made.
+                When a fall alert includes a link, it is a separate one that works for 24 hours from when we first
+                try to send that text. Every link stops sooner if you turn protection off, sign out, remove a trusted contact or
+                change a contact's number. That closes the links from that phone for everyone who has them, once our
+                server hears from the phone, so it can take longer if it is offline. If you use SteadiDay on another
+                phone, its links are separate. An expired or closed link cannot be
+                used again.</li>
+                <li><strong>What is shared</strong> &mdash; Anyone with a working link can see your display name, a
+                map that may show your precise location, when it was last updated, and whether a possible fall is
+                being checked. If someone forwards the link, the next person sees the same.</li>
+                <li><strong>Data retention</strong> &mdash; Our server stores only the latest position of your
+                protection session. We stop showing or texting it 24 hours after we received it, and normally
+                delete it within the next hour or so. A fall alert uses that same position and says how old it is
+                when it is not recent. Backups of our database are separate copies and can hold a precise location after
+                we have deleted it from the live database. Our server logs can hold an approximate location from
+                an earlier fall alert. Both are kept for a limited time set with our hosting provider. Trusted contacts and the rest of
+                the protection session are kept until you sign out, turn protection off, or about 180 days pass
+                without your phone contacting us, for example after the app is uninstalled. They are then deleted
+                about a day later, unless a fall alert is still waiting to be sent. Deleting your account deletes
+                them from our database right away. We cannot delete a text, or anything saved from a link, that
+                someone has already received.</li>
                 <li><strong>Background location use (iOS)</strong> &mdash; While protection is running, the app uses
                 iOS background location services so it keeps watching for falls when it is not in the
                 foreground. If you refuse background location, protection still runs while the app is open,
                 but the app will tell you protection is limited rather than let you assume otherwise.</li>
                 <li><strong>Turning it off</strong> &mdash; Switch Always-on Protection off in Safety settings. That
-                ends the session, stops all location transmission, and invalidates the link. You can also
-                deny or revoke location permission in iOS Settings at any time. The rest of the app works
-                without location access.</li>
-                <li><strong>No tracking when protection is off</strong> &mdash; With Always-on Protection off, no
-                location data is transmitted to our servers or shared with anyone. SteadiDay does not build
-                a location history or movement profile in either state.</li>
+                stops ongoing location tracking and closes the session's live-location links once our server
+                receives the change. An emergency alert or location update already in progress may still be
+                processed, including after a network delay, and that alert can include your location. We cannot
+                withdraw information that has already been sent. You can also deny or revoke location permission
+                in iOS Settings at any time. The rest of the app works without location access.</li>
+                <li><strong>When protection is off</strong> &mdash; Apart from alerts and updates already in
+                progress, Always-on Protection does not send your location to our servers or share it. An
+                Emergency SOS text you send yourself can still include it. SteadiDay does not build a location
+                history or movement profile in either state.</li>
             </ol>
 
             <h3>2.6 Audio and Voice Input</h3>
@@ -366,7 +384,7 @@
             <p>We do not sell, rent, or trade your personal data to any third party. These services receive only the minimum data necessary to provide their specific functionality.</p>
 
             <h3>5.3 Emergency SOS, Fall Detection Alerts &amp; SMS Messaging</h3>
-            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name, GPS coordinates (as Apple Maps and Google Maps links), a link to your live location when available, and an alert that you may need help. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
+            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name and an alert that you may need help. When available, they also include your latest location (as Apple Maps and Google Maps links) and a link to your live location. If we have no recent location or link, the alert is still sent without them. Someone you have removed or replaced can still get the text for a fall that happened around the time of the change. After our server receives the change, we aim to leave your location and link out of that text, but we cannot promise this every time. The text can still include them if it was already on its way, if your phone was offline and the change had not reached us, if another phone or session on your account still lists that person, if an older contact list from your phone reaches us late, or if you made the change while an earlier version of our server was running. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours, and sessions the app never ended, for example because it was uninstalled, about 180 days after the app last contacted us. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
 
             <h3>5.4 Legal Requirements</h3>
             <p>Most of your personal data is on your device and not accessible to us. If you have signed in and data has been synced, we may be required to disclose that data in response to valid legal requests. If required by law, we would disclose only the data we maintain (synced account data, safety/sharing records, website contact form submissions, and pseudonymous analytics).</p>
@@ -464,7 +482,7 @@
             <p>By adding a trusted contact and enabling the fall detection feature within the SteadiDay™ app, you expressly consent to the app sending SMS text messages to your designated trusted contacts on your behalf in emergency situations. Check-in updates and missed check-in alerts are sent only if you separately turn those options on, and only to a contact who has replied YES to our invitation text. The contact's own YES is their consent to those messages; they can withdraw it at any time by replying STOP. We record each contact's reply against your account using a one-way keyed hash of their number, not the number itself. This consent is collected in-app at the time you configure your trusted contacts and those options. You may withdraw consent at any time by removing your trusted contacts from the app or by disabling the fall detection and check-in options in app settings.</p>
 
             <h3>10.3 Message Frequency</h3>
-            <p>Message frequency varies. If check-in texts are turned off, messages are sent only for fall alerts (one message to each trusted contact per incident), for test alerts the user chooses to send, and for the one-time contact confirmation. If check-in sharing or missed check-in alerts are turned on, each trusted contact typically receives one check-in message per day.</p>
+            <p>Message frequency varies. If check-in texts are turned off, messages are sent only for fall alerts (usually one message to each trusted contact per incident, sometimes more when a text is sent again), for test alerts the user chooses to send, and for the one-time contact confirmation. If check-in sharing or missed check-in alerts are turned on, each trusted contact typically receives one check-in message per day.</p>
 
             <h3>10.4 Message Content</h3>
             <p>Fall alert messages include: the SteadiDay™ program name, the user's display name, a notification that the user may have had a fall and has not responded, the user's GPS location as Apple Maps and Google Maps links, and, when available, a link to the user's live location so the trusted contact can locate them. Test alerts are clearly marked as a test and say that no one needs help. Check-in messages include the program name, the user's display name, and either the check-in status the user chose or a notice that the user has not checked in; they do not include location.</p>
@@ -473,10 +491,10 @@
             <p>Message and data rates may apply. SteadiDay™ does not charge for SMS messages, but your mobile carrier's standard messaging rates apply to messages sent from or received on your device.</p>
 
             <h3>10.6 Opt-Out</h3>
-            <p>To stop SMS messages from being sent, remove your trusted contacts from the app or disable the fall detection feature and the check-in text options. Trusted contacts who receive emergency alerts can reply STOP to the sending number to opt out of future messages from SteadiDay™. For help, trusted contacts can reply HELP or contact us at <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
+            <p>To stop SMS messages from being sent, remove your trusted contacts from the app or disable the fall detection feature and the check-in text options. Someone you have just removed can still get a text for a fall that happened around the time you removed them (see Section 5.3). Trusted contacts who receive emergency alerts can reply STOP to the sending number to opt out of future messages from SteadiDay™. For help, trusted contacts can reply HELP or contact us at <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
 
             <h3>10.7 SMS Data Privacy</h3>
-            <p>Mobile phone numbers and opt-in data collected for the SteadiDay™ SMS program will not be shared with or sold to third parties or affiliates for marketing or promotional purposes. Trusted contacts' names and phone numbers are stored on your device. They are also held on our server, encrypted, in SteadiDay safety/check-in records while Always-on Protection is running or a missed check-in alert is pending, so alerts can be sent even if your phone cannot send them. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as those features are turned on. Ended or completed records are automatically deleted after approximately 24 hours; a protection session left active may remain for up to eight days. If you are signed in with Premium, your trusted contacts are also included in your cloud backup (see Section 4.2). Twilio retains message records according to its account settings and legal obligations.</p>
+            <p>Mobile phone numbers and opt-in data collected for the SteadiDay™ SMS program will not be shared with or sold to third parties or affiliates for marketing or promotional purposes. Trusted contacts' names and phone numbers are stored on your device. They are also held on our server, encrypted, in SteadiDay safety/check-in records while Always-on Protection is running or a missed check-in alert is pending, so alerts can be sent even if your phone cannot send them. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as those features are turned on. Ended or completed records are automatically deleted after approximately 24 hours; if the app stops contacting us without protection being turned off, for example after it is uninstalled, its protection session is deleted about 180 days after the last contact. When you remove a contact, we keep their number, encrypted, for about a day, only so that a delayed request from your phone cannot send them your location. We delete it sooner if our server receives a contact list from your phone that includes them again. The numbers of the people who were your contacts at the time of a fall are also kept with that fall, encrypted, for about a day. Deleting your account deletes all of these from our database, normally right away and otherwise at the next clean-up, about an hour later. If you are signed in with Premium, your trusted contacts are also included in your cloud backup (see Section 4.2). Twilio retains message records according to its account settings and legal obligations.</p>
         </div>
 
         <div class="section">
