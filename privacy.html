@@ -143,7 +143,7 @@
     <main id="main">
         <div class="page-header">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: November 18, 2026</p>
+            <p class="last-updated">Last Updated: December 27, 2026</p>
         </div>
 
         <div class="toc">
@@ -241,12 +241,17 @@
                 or when a fall alert or Emergency SOS text goes out to your trusted contacts. Until then it
                 exists only on your phone and our server.</li>
                 <li><strong>Who can see your location</strong> &mdash; Only someone holding the link. It is not listed,
-                indexed, or searchable, and it stops working when the session ends.</li>
+                indexed, or searchable. It stops working when the session ends, and otherwise seven days after it was
+                created. If your phone later reports a fall and you do not cancel the alert, it works again for
+                about a day, because the alert text sent to your trusted contacts includes it.</li>
                 <li><strong>What is shared</strong> &mdash; Your approximate GPS coordinates, displayed on a map. No
                 other personal data appears on the shared page.</li>
                 <li><strong>Data retention</strong> &mdash; The server keeps only the most recent coordinates, so the
-                link can work. Ended sessions are deleted after approximately 24 hours. Sessions left active
-                expire after seven days and are deleted by the next cleanup cycle.</li>
+                link can work and a fall alert can include a location if your phone cannot find one. Ended
+                sessions are deleted after approximately 24 hours. If the app stops contacting us without
+                protection being turned off, for example after it is uninstalled, the session, including your
+                name, your trusted contacts and your last location, is deleted about 180 days after the last
+                contact. Deleting your account deletes it from our database right away.</li>
                 <li><strong>Background location use (iOS)</strong> &mdash; While protection is running, the app uses
                 iOS background location services so it keeps watching for falls when it is not in the
                 foreground. If you refuse background location, protection still runs while the app is open,
@@ -366,7 +371,7 @@
             <p>We do not sell, rent, or trade your personal data to any third party. These services receive only the minimum data necessary to provide their specific functionality.</p>
 
             <h3>5.3 Emergency SOS, Fall Detection Alerts &amp; SMS Messaging</h3>
-            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name, GPS coordinates (as Apple Maps and Google Maps links), a link to your live location when available, and an alert that you may need help. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
+            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name, GPS coordinates (as Apple Maps and Google Maps links), a link to your live location when available, and an alert that you may need help. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours, and sessions the app never ended, for example because it was uninstalled, about 180 days after the app last contacted us. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
 
             <h3>5.4 Legal Requirements</h3>
             <p>Most of your personal data is on your device and not accessible to us. If you have signed in and data has been synced, we may be required to disclose that data in response to valid legal requests. If required by law, we would disclose only the data we maintain (synced account data, safety/sharing records, website contact form submissions, and pseudonymous analytics).</p>
@@ -476,7 +481,7 @@
             <p>To stop SMS messages from being sent, remove your trusted contacts from the app or disable the fall detection feature and the check-in text options. Trusted contacts who receive emergency alerts can reply STOP to the sending number to opt out of future messages from SteadiDay™. For help, trusted contacts can reply HELP or contact us at <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
 
             <h3>10.7 SMS Data Privacy</h3>
-            <p>Mobile phone numbers and opt-in data collected for the SteadiDay™ SMS program will not be shared with or sold to third parties or affiliates for marketing or promotional purposes. Trusted contacts' names and phone numbers are stored on your device. They are also held on our server, encrypted, in SteadiDay safety/check-in records while Always-on Protection is running or a missed check-in alert is pending, so alerts can be sent even if your phone cannot send them. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as those features are turned on. Ended or completed records are automatically deleted after approximately 24 hours; a protection session left active may remain for up to eight days. If you are signed in with Premium, your trusted contacts are also included in your cloud backup (see Section 4.2). Twilio retains message records according to its account settings and legal obligations.</p>
+            <p>Mobile phone numbers and opt-in data collected for the SteadiDay™ SMS program will not be shared with or sold to third parties or affiliates for marketing or promotional purposes. Trusted contacts' names and phone numbers are stored on your device. They are also held on our server, encrypted, in SteadiDay safety/check-in records while Always-on Protection is running or a missed check-in alert is pending, so alerts can be sent even if your phone cannot send them. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as those features are turned on. Ended or completed records are automatically deleted after approximately 24 hours; if the app stops contacting us without protection being turned off, for example after it is uninstalled, its protection session is deleted about 180 days after the last contact. Deleting your account deletes it from our database right away. If you are signed in with Premium, your trusted contacts are also included in your cloud backup (see Section 4.2). Twilio retains message records according to its account settings and legal obligations.</p>
         </div>
 
         <div class="section">

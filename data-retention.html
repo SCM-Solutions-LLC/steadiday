@@ -143,7 +143,7 @@
     <main id="main">
         <div class="page-header">
             <h1>Data Retention Policy</h1>
-            <p class="last-updated">Last Updated: November 17, 2026</p>
+            <p class="last-updated">Last Updated: December 27, 2026</p>
         </div>
 
         <div class="app-notice" role="note">
@@ -204,9 +204,9 @@
             <h3>2.2 Backend Data Retention Periods</h3>
             <p>Our backend server temporarily stores certain data to provide safety and sharing features. This data has specific retention periods and is automatically cleaned up:</p>
             <ul>
-                <li><strong>Always-on Protection data (live location):</strong> The most recent GPS coordinates are stored so the private live link can work. Ended sessions are deleted after approximately 24 hours. Abandoned active sessions expire after seven days and are deleted by the following cleanup cycle.</li>
+                <li><strong>Always-on Protection data (live location):</strong> The most recent GPS coordinates are stored so the private live link can work and a fall alert can include a location if your phone cannot find one. Ended sessions are deleted after approximately 24 hours. If the app stops contacting us without protection being turned off, for example after it is uninstalled, the session, including your name, your trusted contacts and your last location, is deleted about 180 days after the last contact. The live link itself stops working after seven days, but works again for about a day after a fall alert you do not cancel.</li>
                 <li><strong>Caregiver activity snapshots:</strong> Encrypted activity data shared with a caregiver (medication adherence, task completion, step counts) is retained for up to 90 days without an update, then automatically deleted. Daily activity history is kept for 30 days.</li>
-                <li><strong>Emergency escalation and check-in data:</strong> User names and trusted contacts' names and phone numbers used for fall detection escalation and missed check-in alerts are encrypted with AES-256-GCM. They are held while Always-on Protection is running or a check-in alert is pending, and for about 24 hours after it ends, then automatically deleted. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as the feature is turned on.</li>
+                <li><strong>Emergency escalation and check-in data:</strong> User names and trusted contacts' names and phone numbers used for fall detection escalation and missed check-in alerts are encrypted with AES-256-GCM. They are held while Always-on Protection is running or a check-in alert is pending, and for about 24 hours after it ends, then automatically deleted. If the app stops contacting us without protection being turned off, a protection session is kept for about 180 days after the last contact. Because protection restarts whenever the app is opened, these details generally remain on our server for as long as the feature is turned on.</li>
                 <li><strong>AI-processed data (photos and audio):</strong> SteadiDay does not save source photos or audio in its application database. OpenAI may retain API inputs and outputs for up to 30 days for service delivery and abuse prevention, unless a shorter retention control applies.</li>
             </ul>
         </div>
@@ -254,7 +254,7 @@
         <div class="section" id="uninstalling">
             <h2>6. Uninstalling the App</h2>
             <p>When you uninstall SteadiDay, all data stored by the app on your device is permanently deleted by your operating system. This includes all medications, tasks, contacts, health data, settings, and preferences. This deletion is immediate and irreversible.</p>
-            <p>If you have an account, uninstalling the app does not delete your synced server data. To delete all server data, use the "Delete Account" option in app settings before uninstalling, or contact us at <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
+            <p>If you have an account, uninstalling the app does not delete your synced server data. If Always-on Protection was on, our server also keeps that protection session, including your trusted contacts and last location, for about 180 days after the app last contacted us. To delete all server data, use the "Delete Account" option in app settings before uninstalling, or contact us at <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
         </div>
 
         <div class="section" id="backups">
