@@ -234,25 +234,30 @@
                 the app returns to the foreground, without asking again.</li>
                 <li><strong>What happens automatically</strong> &mdash; When protection starts, SteadiDay registers the
                 session with our server and the server issues a unique, unguessable live-location link.
-                While the session runs, your approximate GPS coordinates are transmitted to our server so
+                While the session runs, your GPS coordinates are transmitted to our server so
                 that link can show a current position if it is ever needed.</li>
                 <li><strong>Nobody receives the link automatically</strong> &mdash; Creating the link is not the same as
                 sharing it. The link is sent to another person only when you tap Share to send it yourself,
                 or when a fall alert or Emergency SOS text goes out to your trusted contacts. Until then it
                 exists only on your phone and our server.</li>
                 <li><strong>Who can see your location</strong> &mdash; Only someone holding the link. It is not listed,
-                indexed, or searchable. It stops working when protection ends, seven days after it was created, or
-                right away if you remove a trusted contact or change their number. A link that has stopped never
-                works again. If a fall alert is sent after that, the text carries a new link. The link in a fall
-                alert works for at least a day, unless one of the other reasons above ends it first.</li>
-                <li><strong>What is shared</strong> &mdash; Your approximate GPS coordinates, displayed on a map. No
-                other personal data appears on the shared page.</li>
-                <li><strong>Data retention</strong> &mdash; The server keeps only the most recent coordinates, so the
-                link can work and a fall alert can include a location if your phone cannot find one. They are
-                deleted about 24 hours after we received them, unless your phone sends newer ones. Ended sessions
-                are deleted after approximately 24 hours. If the app stops contacting us without protection being
-                turned off, for example after it is uninstalled, the session, including your name and your trusted
-                contacts, is deleted about 180 days after the last contact. Deleting your account deletes it from our database right away.</li>
+                indexed, or searchable. A link you share yourself works for seven days from when it was made.
+                Each fall alert has its own link, which works for 24 hours from when we first try to send that
+                text. Every link stops sooner if you turn protection off, sign out, remove a trusted contact or
+                change a contact's number. That closes the links for everyone, once our server hears from your
+                phone, so it can take longer if your phone is offline. A link that has stopped never works
+                again.</li>
+                <li><strong>What is shared</strong> &mdash; Anyone with a working link can see your display name, a
+                map that may show your precise location, when it was last updated, and whether a possible fall is
+                being checked. If someone forwards the link, the next person sees the same.</li>
+                <li><strong>Data retention</strong> &mdash; Our server stores your most recent position, and may
+                also store a position with a fall alert. We stop showing or texting a position 24 hours after we
+                received it, and normally delete it within the next hour or so. Trusted contacts and the rest of
+                the protection session are kept until you sign out, turn protection off, or about 180 days pass
+                without your phone contacting us, for example after the app is uninstalled. They are then deleted
+                about a day later, unless a fall alert is still waiting to be sent. Deleting your account deletes
+                them from our database right away. We cannot delete a text, or anything saved from a link, that
+                someone has already received.</li>
                 <li><strong>Background location use (iOS)</strong> &mdash; While protection is running, the app uses
                 iOS background location services so it keeps watching for falls when it is not in the
                 foreground. If you refuse background location, protection still runs while the app is open,
