@@ -267,12 +267,15 @@
                 foreground. If you refuse background location, protection still runs while the app is open,
                 but the app will tell you protection is limited rather than let you assume otherwise.</li>
                 <li><strong>Turning it off</strong> &mdash; Switch Always-on Protection off in Safety settings. That
-                ends the session, stops all location transmission, and invalidates the link. You can also
-                deny or revoke location permission in iOS Settings at any time. The rest of the app works
-                without location access.</li>
-                <li><strong>No tracking when protection is off</strong> &mdash; With Always-on Protection off, no
-                location data is transmitted to our servers or shared with anyone. SteadiDay does not build
-                a location history or movement profile in either state.</li>
+                stops ongoing location tracking and closes the session's live-location links once our server
+                receives the change. An emergency alert or location update already in progress may still be
+                processed, including after a network delay, and that alert can include your location. We cannot
+                withdraw information that has already been sent. You can also deny or revoke location permission
+                in iOS Settings at any time. The rest of the app works without location access.</li>
+                <li><strong>When protection is off</strong> &mdash; Apart from alerts and updates already in
+                progress, Always-on Protection does not send your location to our servers or share it. An
+                Emergency SOS text you send yourself can still include it. SteadiDay does not build a location
+                history or movement profile in either state.</li>
             </ol>
 
             <h3>2.6 Audio and Voice Input</h3>
