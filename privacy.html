@@ -242,17 +242,19 @@
                 exists only on your phone and our server.</li>
                 <li><strong>Who can see your location</strong> &mdash; Only someone holding the link. It is not listed,
                 indexed, or searchable. A link you share yourself works for seven days from when it was made.
-                Each fall alert has its own link, which works for 24 hours from when we first try to send that
-                text. Every link stops sooner if you turn protection off, sign out, remove a trusted contact or
+                When a fall alert includes a link, it is a separate one that works for 24 hours from when we first
+                try to send that text. Every link stops sooner if you turn protection off, sign out, remove a trusted contact or
                 change a contact's number. That closes the links for everyone, once our server hears from your
                 phone, so it can take longer if your phone is offline. A link that has stopped never works
                 again.</li>
                 <li><strong>What is shared</strong> &mdash; Anyone with a working link can see your display name, a
                 map that may show your precise location, when it was last updated, and whether a possible fall is
                 being checked. If someone forwards the link, the next person sees the same.</li>
-                <li><strong>Data retention</strong> &mdash; Our server stores your most recent position, and may
-                also store a position with a fall alert. We stop showing or texting a position 24 hours after we
-                received it, and normally delete it within the next hour or so. Trusted contacts and the rest of
+                <li><strong>Data retention</strong> &mdash; Our server stores only the latest position of your
+                protection session. We stop showing or texting it 24 hours after we received it, and normally
+                delete it within the next hour or so. A fall alert uses that same position and says how old it is
+                when it is not recent. Our server logs and backups are separate, may be kept longer, and may hold
+                an approximate location from an earlier fall alert. Trusted contacts and the rest of
                 the protection session are kept until you sign out, turn protection off, or about 180 days pass
                 without your phone contacting us, for example after the app is uninstalled. They are then deleted
                 about a day later, unless a fall alert is still waiting to be sent. Deleting your account deletes
@@ -377,7 +379,7 @@
             <p>We do not sell, rent, or trade your personal data to any third party. These services receive only the minimum data necessary to provide their specific functionality.</p>
 
             <h3>5.3 Emergency SOS, Fall Detection Alerts &amp; SMS Messaging</h3>
-            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name, GPS coordinates (as Apple Maps and Google Maps links), a link to your live location when available, and an alert that you may need help. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours, and sessions the app never ended, for example because it was uninstalled, about 180 days after the app last contacted us. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
+            <p>When fall detection activates and you do not respond within the countdown period, SteadiDay automatically sends SMS text messages to your designated trusted contacts via Twilio, a third-party messaging service. These messages include your display name and an alert that you may need help. When available, they also include your latest location (as Apple Maps and Google Maps links) and a link to your live location. If we have no recent location or link, the alert is still sent without them. Emergency SOS texts are instead sent by you from your own phone's messaging app. SteadiDay temporarily stores encrypted session/contact data to operate the alert and private live link; ended sessions are deleted after approximately 24 hours, and sessions the app never ended, for example because it was uninstalled, about 180 days after the app last contacted us. Twilio maintains message records according to its own retention settings and legal obligations. Message and data rates may apply. See <a href="#sms">Section 10</a> for full details.</p>
 
             <h3>5.4 Legal Requirements</h3>
             <p>Most of your personal data is on your device and not accessible to us. If you have signed in and data has been synced, we may be required to disclose that data in response to valid legal requests. If required by law, we would disclose only the data we maintain (synced account data, safety/sharing records, website contact form submissions, and pseudonymous analytics).</p>
