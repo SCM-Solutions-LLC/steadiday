@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- no-analytics: links to this page carry sign-in tokens. inject_gtag.py skips
+     pages with this marker, and the CSP below blocks every outside request. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Your SteadiDay account</title>
+<link rel="icon" type="image/jpeg" href="assets/icon.jpeg">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 3rem 1.25rem;
+        font: 1.25rem/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: #2D3436; background: #FFFBF5;
+    }
+    header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; font-size: 1.5rem; font-weight: 700; color: #111827; }
+    header img { width: 56px; height: 56px; border-radius: 12px; }
+    main { width: 100%; max-width: 34rem; padding: 2rem; border-radius: 20px; background: #FFFFFF; box-shadow: 0 4px 24px rgba(30, 58, 95, 0.12); }
+    h1 { margin-bottom: 1rem; font-size: 1.9rem; line-height: 1.25; color: #111827; }
+    p + p, .button + p { margin-top: 1rem; }
+    .button {
+        display: block; margin-top: 1.5rem; padding: 1rem 1.5rem; border-radius: 28px;
+        font-weight: 700; text-align: center; text-decoration: none; color: #FFFFFF; background: #2B654E;
+    }
+    .help { font-size: 1.1rem; }
+    a { color: #2B654E; }
+    a:focus-visible { outline: 3px solid #111827; outline-offset: 3px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 1rem; border-radius: 8px; background: #FFFFFF; }
+    .skip-link:focus { top: 1rem; }
+    [hidden] { display: none; }
+</style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header><img src="assets/icon.jpeg" alt=""><span>SteadiDay</span></header>
+    <main id="main">
+        <h1 id="title">Go back to SteadiDay</h1>
+        <p id="message">Open the SteadiDay app on your phone and sign in.</p>
+        <a id="open" class="button" href="steadiday://auth/callback" hidden>Open SteadiDay</a>
+        <p id="hint" class="help" hidden>If the button does nothing, check that SteadiDay is installed on this device.</p>
+        <p class="help">Need help? Email <a href="mailto:support@steadiday.com">support@steadiday.com</a>.</p>
+    </main>
+<script>
+(function () {
+    // Two emails lead here:
+    //  - Sign-up: Supabase has already confirmed the address and redirects here
+    //    with the outcome (a session or an error) in the URL.
+    //  - Password reset: the email links here with an unused token_hash. Only the
+    //    app can redeem it, so opening the email on a computer doesn't use it up.
+    var params = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
+    history.replaceState(null, '', location.pathname);
+
+    var onPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0); // iPad
+
+    var openLink = document.getElementById('open');
+    function show(title, message) {
+        document.getElementById('title').textContent = document.title = title;
+        document.getElementById('message').textContent = message;
+    }
+
+    var tokenHash = params.get('token_hash') || '';
+    if (params.get('type') === 'recovery' && /^[\w-]+$/.test(tokenHash)) {
+        if (onPhone) {
+            show('Choose a new password', 'Tap the button to choose your new password in the SteadiDay app.');
+            openLink.textContent = 'Choose a new password';
+            openLink.href = 'steadiday://auth/callback?token_hash=' + tokenHash + '&type=recovery';
+        } else {
+            show('Open this email on your phone', 'Your password can only be changed in the SteadiDay app. Open the same email on the phone where you asked for the reset, and tap the link there.');
+        }
+    } else if (params.get('error') || params.get('error_code')) {
+        show('This link no longer works', 'It may have expired or already been used. If you already confirmed your email, open SteadiDay on your phone and sign in. If not, ask for a new email in the app.');
+    } else if (params.get('type') === 'signup') {
+        show('Your email is confirmed', 'Go back to the SteadiDay app on your phone and sign in with your email and password.');
+    }
+
+    openLink.hidden = document.getElementById('hint').hidden = !onPhone;
+})();
+</script>
+</body>
+</html>
