@@ -427,3 +427,15 @@ ul.checklist li::before { content: ""; position: absolute; left: 0; top: 0.2em; 
     body.printing-section .printable.is-printing { margin: 0; }
     ul.checklist li { break-inside: avoid; }
 }
+
+/* ============================================================
+   APP VERSION NOTICE
+   Temporary warning about iPhone version 1.2.19, whose automatic
+   fall texts do not reach anyone. Remove the .app-notice blocks and
+   this rule once the fixed version is live on the App Store.
+   ============================================================ */
+.app-notice {
+    background: var(--red-50); border-left: 4px solid var(--red-700);
+    border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1.5rem;
+    color: var(--color-text); text-align: left; font-size: 1rem; line-height: 1.6;
+}
