@@ -821,5 +821,74 @@
     "edits_made": [],
     "notes": "Both quick wins ('medication management tools for older adults' pos 9.5/31 imp; 'medication reminders' pos 19.4/21 imp) map to best-medication-reminder-apps-seniors, which was already retitled, so it is links-only.",
     "baseline": {}
+  },
+  {
+    "date": "2026-12-29",
+    "file": "blog/2026-03-21-foods-that-fight-joint-pain.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "one_sentence_added_linking_ibuprofen_guide",
+      "sitemap lastmod 2026-12-29"
+    ],
+    "notes": "Link week (Step 4b).",
+    "baseline": {
+      "window": "2026-11-30_to_2026-12-27",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "file": "blog/2026-06-29-what-most-people-get-wrong.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "anchor_on_existing_phrase_anti-inflammatory_medications_to_ibuprofen_guide",
+      "sitemap lastmod 2026-12-29"
+    ],
+    "notes": "Link week (Step 4b).",
+    "baseline": {
+      "window": "2026-11-30_to_2026-12-27",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "file": "blog/2026-07-09-health-screenings-over-50-you.html (internal link - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "one_sentence_added_linking_bladder_cancer_explainer",
+      "sitemap lastmod 2026-12-29"
+    ],
+    "notes": "Link week (Step 4b).",
+    "baseline": {
+      "window": "2026-11-30_to_2026-12-27",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "file": "index.html (homepage From the Blog cards refresh - not a post optimization)",
+    "target_queries": [],
+    "edits_made": [
+      "added 2026-12-24 ibuprofen card, dropped 2026-11-30 bladder cancer card"
+    ],
+    "notes": "",
+    "baseline": {}
+  },
+  {
+    "date": "2026-12-29",
+    "file": "(no title/meta/FAQ edits this run - link week, day 29)",
+    "target_queries": [],
+    "edits_made": [],
+    "notes": "Quick wins all map to already-retitled pages: seniors guide ('medication management tools for older adults' 9.5/32 imp, 'medication reminders' 19.4/22, 'pill reminder app' 21.0/21) and caregiver guide ('medicine reminder with reporting feature for caregivers' 22.5/57; retitled 2026-12-07 in commit 2398226). Links only.",
+    "baseline": {}
   }
 ]
